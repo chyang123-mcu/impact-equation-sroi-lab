@@ -1,0 +1,2953 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>影響力方程式 Impact Equation｜SROI 八大原則與六大步驟互動實驗室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #177245;
+      --positive-bg: #e3f7ec;
+      --warning: #a65300;
+      --warning-bg: #fff2e0;
+      --error-bg: #fdeaea;
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-body: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'DM Sans', 'Noto Sans TC', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    h4 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--body-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .label-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    /* Wells (inside cards, no nested card borders) */
+    .well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .well-high {
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-warning-armed {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .badge-grape {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+    }
+    .badge-sky {
+      background: var(--tertiary);
+      color: var(--on-surface);
+    }
+    .badge-done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .badge-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    /* Inputs & Labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .input-pill, .select-pill {
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      font-weight: 500;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-pill {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .input-pill:focus, .select-pill:focus {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+      outline: none;
+    }
+
+    /* HUD Grid */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stat-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .stat-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .stat-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .stat-value {
+      font-weight: 900;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.1;
+      color: var(--primary);
+    }
+    .stat-card:nth-child(3n+2) .stat-value { color: var(--on-surface); }
+    .stat-card:nth-child(3n+3) .stat-value { color: var(--secondary); }
+
+    /* Progress bar (Lollipop) */
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Action Row */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Toast / Inline message */
+    .toast-banner {
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .toast-banner.visible { display: inline-flex; }
+    .toast-banner.ok { background: var(--positive-bg); color: var(--positive); }
+    .toast-banner.warn { background: var(--warning-bg); color: var(--warning); }
+    .toast-banner.err { background: var(--error-bg); color: var(--error); }
+
+    /* Quest Map */
+    .quest-map-wrap {
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+    }
+    .quest-svg {
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      display: block;
+    }
+    .quest-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .quest-node:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Lab Nav Pills */
+    .lab-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .lab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .lab-pill:hover { transform: var(--pop-scale); }
+    .lab-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .lab-pill.done:not(.active) {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Lab Panels */
+    .lab-panel { display: none; }
+    .lab-panel.active {
+      display: grid;
+      gap: var(--space-lg);
+      animation: popIn var(--dur-long) var(--ease-out);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    /* Interactive Grids inside Labs */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Choice chips & toggles */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs);
+      gap: var(--space-xs);
+    }
+    .seg-btn {
+      border: none;
+      border-radius: var(--rounded-full);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      background: transparent;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .seg-btn.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .seg-btn.selected-alt {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Radio choice cards */
+    .choice-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-option:hover { transform: translateY(-2px); }
+    .choice-option.selected {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .choice-option input[type="radio"],
+    .choice-option input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      gap: var(--space-xs);
+    }
+    .feedback-box.visible { display: grid; }
+    .feedback-box.pass {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .feedback-box.retry {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    /* Tables (Sticker style: pale alternating rows, no lines) */
+    .table-wrap { overflow-x: auto; }
+    .sticker-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 var(--space-xs);
+      font-variant-numeric: tabular-nums;
+      min-width: 680px;
+    }
+    .sticker-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .sticker-table th:first-child { border-radius: var(--rounded-full) 0 0 var(--rounded-full); }
+    .sticker-table th:last-child { border-radius: 0 var(--rounded-full) var(--rounded-full) 0; }
+    .sticker-table td {
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    .sticker-table tbody tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+    .sticker-table td:first-child { border-radius: var(--rounded) 0 0 var(--rounded); font-weight: 700; }
+    .sticker-table td:last-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+
+    /* SVG Charts & Diagrams */
+    .viz-frame {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Teacher Panel */
+    .teacher-panel { display: none; }
+    .teacher-panel.visible {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .hero-panel { grid-template-columns: 1fr; padding: var(--space-lg); }
+      .card { padding: var(--space-md); }
+      .toolbar-row { align-items: stretch; }
+      .btn-row { width: 100%; }
+      .btn-row .btn { flex: 1 1 auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- 1. Hero Header -->
+    <section class="hero-panel" aria-label="遊戲簡介">
+      <div>
+        <span class="badge">大學永續會計與揭露報導課程 · SROI 互動教學遊戲</span>
+        <h1 class="display">影響力方程式 <em>Impact Equation</em></h1>
+        <p class="muted">
+          跟著「行動餐車 Wheels-to-Meals」與「USR 社區數位共學」兩大真實案例，闖關 SROI 八大原則與六大步驟實驗室：描繪事件鏈、篩選重大成果、挑選財務代理變數、扣減影響力四因子、建置完整影響力地圖並產出透明決策！
+        </p>
+      </div>
+      <!-- Cartoon Truck & Mascot SVG -->
+      <div class="viz-frame" style="min-height: 190px; align-items: center; justify-content: center;">
+        <svg viewBox="0 0 320 175" width="100%" height="175" role="img" aria-hidden="true">
+          <!-- Sky decorative dots -->
+          <circle cx="38" cy="36" r="10" fill="var(--primary-container)" opacity="0.7" />
+          <circle cx="282" cy="32" r="14" fill="var(--tertiary)" opacity="0.25" />
+          <circle cx="264" cy="60" r="6" fill="var(--secondary)" opacity="0.4" />
+          <!-- Ground pill -->
+          <rect x="20" y="142" width="280" height="12" rx="6" fill="var(--outline-variant)" />
+          <!-- Steam puffs -->
+          <circle cx="115" cy="38" r="8" fill="var(--surface-container-low)" />
+          <circle cx="130" cy="28" r="10" fill="var(--surface-container-low)" />
+          <circle cx="145" cy="40" r="7" fill="var(--surface-container-low)" />
+          <!-- Cartoon Food Truck Body -->
+          <rect x="64" y="54" width="140" height="82" rx="22" fill="var(--primary)" />
+          <!-- Cab -->
+          <path d="M196 76 H238 C250 76 258 84 262 98 L266 122 C266 130 260 136 252 136 H196 Z" fill="var(--secondary)" />
+          <!-- Window -->
+          <rect x="206" y="86" width="38" height="24" rx="8" fill="var(--surface-container-low)" />
+          <!-- Serving Window -->
+          <rect x="82" y="72" width="98" height="36" rx="12" fill="var(--surface-container-low)" />
+          <!-- Awning -->
+          <path d="M76 72 H186 L180 84 H82 Z" fill="var(--tertiary)" />
+          <!-- Smiling Bowl inside window -->
+          <path d="M112 98 H150 C148 110 114 110 112 98 Z" fill="var(--data-4)" />
+          <circle cx="125" cy="94" r="2.2" fill="var(--on-surface)" />
+          <circle cx="137" cy="94" r="2.2" fill="var(--on-surface)" />
+          <!-- Truck Badge Text -->
+          <rect x="86" y="114" width="90" height="14" rx="7" fill="var(--primary-container)" />
+          <text x="131" y="124" text-anchor="middle" font-size="9" font-weight="800" fill="var(--on-surface)">WHEELS-TO-MEALS</text>
+          <!-- Wheels -->
+          <circle cx="104" cy="138" r="18" fill="var(--on-surface)" />
+          <circle cx="104" cy="138" r="8" fill="var(--surface-container-low)" />
+          <circle cx="230" cy="138" r="18" fill="var(--on-surface)" />
+          <circle cx="230" cy="138" r="8" fill="var(--surface-container-low)" />
+          <!-- Floating SROI Tag -->
+          <rect x="200" y="24" width="92" height="30" rx="15" fill="var(--surface-container-low)" />
+          <text x="246" y="43" text-anchor="middle" font-size="12" font-weight="900" fill="var(--primary)">8 大原則挑戰</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. Control Toolbar & HUD -->
+    <section class="card card-sky" aria-label="學習儀表板與評量紀錄">
+      <div class="toolbar-row" style="margin-bottom: var(--space-md);">
+        <div class="field-group" style="flex: 1 1 240px; max-width: 340px;">
+          <label class="field-label" for="student-name-input">學生姓名 / 學號（寫入 CSV 成績單）</label>
+          <input id="student-name-input" class="input-pill" type="text" placeholder="例如：B11201001 王小明" oninput="updateStudentName(this.value)">
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-toggle-teacher" class="btn btn-ghost" onclick="toggleTeacherGuide()">教師操作說明</button>
+          <button type="button" id="btn-export-csv" class="btn btn-secondary" onclick="exportScoreCSV()">匯出 CSV 成績</button>
+          <button type="button" id="btn-reset-game" class="btn btn-ghost" onclick="handleResetClick(this)">重新開始</button>
+        </div>
+      </div>
+
+      <div id="status-toast" class="toast-banner" role="status" aria-live="polite" style="margin-bottom: var(--space-md);"></div>
+
+      <div class="hud-grid">
+        <div class="stat-card">
+          <span class="field-label">累積評量總分（滿分 100）</span>
+          <span id="hud-score" class="stat-value tabular">0 / 100</span>
+        </div>
+        <div class="stat-card">
+          <span class="field-label">首次答題正確率</span>
+          <span id="hud-accuracy" class="stat-value tabular">-- %</span>
+        </div>
+        <div class="stat-card">
+          <span class="field-label">累積錯誤次數</span>
+          <span id="hud-errors" class="stat-value tabular">0 次</span>
+        </div>
+        <div class="stat-card">
+          <span class="field-label">探索耗時 / 完成狀態</span>
+          <span id="hud-timer" class="stat-value tabular">00:00</span>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-md);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+          <span class="field-label">八大實驗室通關進度</span>
+          <span id="hud-progress-text" class="field-label tabular">0 / 8 關卡完成</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="hud-progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Teacher Guide Drawer (Collapsible) -->
+    <section id="teacher-guide-panel" class="card card-grape teacher-panel" aria-label="教師操作說明">
+      <div class="lab-header">
+        <div>
+          <span class="badge badge-grape">教師操作與課堂教學指引</span>
+          <h2>《影響力方程式》教學說明與參考答案速查</h2>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" onclick="toggleTeacherGuide()">收合說明</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="well">
+          <h3>一、課程定位與操作流程（建議 90–120 分鐘）</h3>
+          <p class="muted">適用大學「永續會計與揭露報導」、「社會影響力評估」課程。學生可直接依序點擊任務地圖的 8 個實驗室進行實作，每關均即時檢核、提供原則回饋，並自動紀錄<strong>首次答題正確率、錯誤次數、決策選擇與完成時間</strong>。</p>
+          <ul>
+            <li><strong>課前 / 隨堂輸入</strong>：請學生於上方輸入「學號＋姓名」，作業結束後點擊「匯出 CSV 成績」上傳至課程平台。</li>
+            <li><strong>進度保存與重置</strong>：系統自動透過環境狀態介面保存學習紀錄；若需重新測驗，點擊兩次「重新開始」即可安全清空（無彈窗阻擋）。</li>
+            <li><strong>核心案例雙軌並行</strong>：實驗室 1、4、6 貫穿英國經典《行動餐車 Wheels-to-Meals》；實驗室 2、3、5、8 整合台灣《SROI 成果事件鏈學習單》四種型態演練，並以《蒲公英品格課》說明原則七外部驗證。</li>
+          </ul>
+        </div>
+        <div class="well">
+          <h3>二、100 分評量配分與學習單參考答案</h3>
+          <p class="muted">通用公式：單項調整後價值 ＝ 人數 × 代理價值 × (1－無謂因子) × (1－歸因) × (1－替代)；SROI ＝ 調整後成果現值合計 ÷ 投入總價值。</p>
+          <ul>
+            <li><strong>Lab 1（12分）</strong>：納入長輩與鄰居（發現非預期負面成果），暫排除 NHS（資源限制）。</li>
+            <li><strong>Lab 2（14分）</strong>：行動餐車鏈「更健康 → 跌倒減少 → 就醫減少」及四型態事件鏈配置。</li>
+            <li><strong>Lab 3（12分）</strong>：代理變數決策（排除重複計算與忽略負面成果之錯誤選項）。</li>
+            <li><strong>Lab 4（12分）</strong>：重大性篩選（相關性＋重要性五構面）。</li>
+            <li><strong>Lab 5（16分）</strong>：案例一 <strong>1.08:1</strong>（97,200÷90,000）；案例二 <strong>0.65:1</strong>（[43,200−10,800]÷50,000）；案例三 <strong>1.12:1</strong>（[75,600+36,000]÷100,000）；案例四 <strong>1.05:1</strong>（84,000÷80,000）。</li>
+            <li><strong>Lab 6（12分）</strong>：建置行動餐車完整影響力地圖（含 7,500 份熱食、歸因 35% 與鄰居負面成果）。</li>
+            <li><strong>Lab 7（10分）</strong>：審查兩層次與「SROI 不是數字比賽」原則。</li>
+            <li><strong>Lab 8（12分）</strong>：精確度四構面與積極回應管理常態化決策。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Cartoon Quest Map -->
+    <section class="card" aria-label="任務地圖">
+      <div class="lab-header" style="margin-bottom: var(--space-sm);">
+        <div>
+          <span class="label-kicker">互動探險任務地圖 · 點擊任一關卡開始實驗</span>
+          <h2>SROI 八大原則 × 六大步驟冒險路線</h2>
+        </div>
+        <span id="active-lab-badge" class="badge">目前位於：實驗室 1</span>
+      </div>
+
+      <div class="quest-map-wrap">
+        <svg id="quest-map-svg" class="quest-svg" viewBox="0 0 920 230" role="img" aria-label="SROI 八大原則互動任務地圖">
+          <!-- Winding Cartoon Road -->
+          <path d="M 70 115 C 130 40, 210 40, 270 115 C 330 190, 410 190, 470 115 C 530 40, 610 40, 670 115 C 730 190, 810 165, 855 115"
+                fill="none" stroke="var(--surface-container-high)" stroke-width="22" stroke-linecap="round" />
+          <path d="M 70 115 C 130 40, 210 40, 270 115 C 330 190, 410 190, 470 115 C 530 40, 610 40, 670 115 C 730 190, 810 165, 855 115"
+                fill="none" stroke="var(--primary-container)" stroke-width="6" stroke-dasharray="10 10" stroke-linecap="round" />
+
+          <!-- Step Stage Tags along top/bottom -->
+          <rect x="35" y="16" width="160" height="24" rx="12" fill="var(--surface-container)" />
+          <text x="115" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">步驟 1–2：界定與描繪</text>
+
+          <rect x="275" y="192" width="170" height="24" rx="12" fill="var(--surface-container)" />
+          <text x="360" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">步驟 3：定價與重大性</text>
+
+          <rect x="490" y="16" width="170" height="24" rx="12" fill="var(--surface-container)" />
+          <text x="575" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">步驟 4–5：因子與計算</text>
+
+          <rect x="705" y="192" width="185" height="24" rx="12" fill="var(--surface-container)" />
+          <text x="797" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">步驟 6：透明、驗證與回應</text>
+
+          <!-- 8 Interactive Nodes -->
+          <g id="quest-node-1" class="quest-node" onclick="selectLab(1)" transform="translate(70,115)">
+            <circle r="30" fill="var(--primary)" />
+            <circle r="24" fill="var(--surface-container-low)" />
+            <text y="-3" text-anchor="middle" font-size="13" font-weight="900" fill="var(--primary)">Lab 1</text>
+            <text y="12" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">利害參與</text>
+          </g>
+
+          <g id="quest-node-2" class="quest-node" onclick="selectLab(2)" transform="translate(175,65)">
+            <circle r="30" fill="var(--secondary)" />
+            <circle r="24" fill="var(--surface-container-low)" />
+            <text y="-3" text-anchor="middle" font-size="13" font-weight="900" fill="var(--secondary)">Lab 2</text>
+            <text y="12" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">了解改變</text>
+          </g>
+
+          <g id="quest-node-3" class="quest-node" onclick="selectLab(3)" transform="translate(285,120)">
+            <circle r="30" fill="var(--tertiary)" />
+            <circle r="24" fill="var(--surface-container-low)" />
+            <text y="-3" text-anchor="middle" font-size="13" font-weight="900" fill="var(--on-surface)">Lab 3</text>
+            <text y="12" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">成果定價</text>
+          </g>
+
+          <g id="quest-node-4" class="quest-node" onclick="selectLab(4)" transform="translate(395,165)">
+            <circle r="30" fill="var(--secondary)" />
+            <circle r="24" fill="var(--surface-container-low)" />
+            <text y="-3" text-anchor="middle" font-size="13" font-weight="900" fill="var(--secondary)">Lab 4</text>
+            <text y="12" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">重大事項</text>
+          </g>
+
+          <g id="quest-node-5" class="quest-node" onclick="selectLab(5)" transform="translate(510,75)">
+            <circle r="30" fill="var(--primary)" />
+            <circle r="24" fill="var(--surface-container-low)" />
+            <text y="-3" text-anchor="middle" font-size="13" font-weight="900" fill="var(--primary)">Lab 5</text>
+            <text y="12" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">不誇大成果</text>
+          </g>
+
+          <g id="quest-node-6" class="quest-node" onclick="selectLab(6)" transform="translate(625,80)">
+            <circle r="30" fill="var(--tertiary)" />
+            <circle r="24" fill="var(--surface-container-low)" />
+            <text y="-3" text-anchor="middle" font-size="13" font-weight="900" fill="var(--on-surface)">Lab 6</text>
+            <text y="12" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">透明地圖</text>
+          </g>
+
+          <g id="quest-node-7" class="quest-node" onclick="selectLab(7)" transform="translate(740,155)">
+            <circle r="30" fill="var(--secondary)" />
+            <circle r="24" fill="var(--surface-container-low)" />
+            <text y="-3" text-anchor="middle" font-size="13" font-weight="900" fill="var(--secondary)">Lab 7</text>
+            <text y="12" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">驗證成果</text>
+          </g>
+
+          <g id="quest-node-8" class="quest-node" onclick="selectLab(8)" transform="translate(850,115)">
+            <circle r="30" fill="var(--primary)" />
+            <circle r="24" fill="var(--surface-container-low)" />
+            <text y="-3" text-anchor="middle" font-size="13" font-weight="900" fill="var(--primary)">Lab 8</text>
+            <text y="12" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">積極回應</text>
+          </g>
+
+          <!-- Moving Cartoon Mascot Marker -->
+          <g id="quest-mascot-group" transform="translate(70,68)">
+            <circle cx="0" cy="0" r="14" fill="var(--primary)" />
+            <circle cx="-4" cy="-2" r="2.2" fill="var(--on-primary)" />
+            <circle cx="4" cy="-2" r="2.2" fill="var(--on-primary)" />
+            <path d="M -4 4 Q 0 8 4 4" fill="none" stroke="var(--on-primary)" stroke-width="2" stroke-linecap="round" />
+            <polygon points="-5,12 5,12 0,19" fill="var(--primary)" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Accessible Pill Navigation -->
+      <div id="lab-nav-pills" class="lab-pills" style="margin-top: var(--space-md);">
+        <button type="button" id="nav-lab-1" class="lab-pill active" onclick="selectLab(1)">1. 利害關係人參與</button>
+        <button type="button" id="nav-lab-2" class="lab-pill" onclick="selectLab(2)">2. 了解發生了哪些改變</button>
+        <button type="button" id="nav-lab-3" class="lab-pill" onclick="selectLab(3)">3. 為重要成果定價</button>
+        <button type="button" id="nav-lab-4" class="lab-pill" onclick="selectLab(4)">4. 只納入重大事項</button>
+        <button type="button" id="nav-lab-5" class="lab-pill" onclick="selectLab(5)">5. 不過份誇大成果</button>
+        <button type="button" id="nav-lab-6" class="lab-pill" onclick="selectLab(6)">6. 保持透明公開</button>
+        <button type="button" id="nav-lab-7" class="lab-pill" onclick="selectLab(7)">7. 驗證分析成果</button>
+        <button type="button" id="nav-lab-8" class="lab-pill" onclick="selectLab(8)">8. 積極回應</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LAB 1: Principle 1                                        -->
+    <!-- ========================================================= -->
+    <section id="lab-panel-1" class="card lab-panel active" aria-label="實驗室一：利害關係人參與">
+      <div class="lab-header">
+        <div>
+          <span class="badge">原則 1 · 對應步驟一：辨識利害關係人與分析範圍</span>
+          <h2>實驗室 1：誰真正經歷了改變？</h2>
+          <p class="muted">《行動餐車 Wheels-to-Meals》每年提供 7,500 份熱食、30 人接送與團體活動。請界定哪些利害關係人應納入影響力地圖，並選擇正確的訪談提問法。</p>
+        </div>
+        <span id="l1-score-badge" class="badge badge-grape tabular">配分：12 分</span>
+      </div>
+
+      <div class="well">
+        <h3>任務 A：利害關係人納入與邊界決策</h3>
+        <p class="muted" style="margin-bottom: var(--space-md);">判斷以下四個群體應「納入影響力地圖」或「排除並記錄理由」，並指定正確依據。</p>
+        <div id="l1-stakeholder-board" class="card-grid"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="well">
+          <h3>任務 B：選擇符合原則一的開放式訪談提問</h3>
+          <p class="muted" style="margin-bottom: var(--space-sm);">實務上會透過工作坊、實地訪談、問卷與電話確認來蒐集資料（如幸福果食四步法）。哪一題最符合 SROI 開放提問規範？</p>
+          <div id="l1-question-group" style="display: grid; gap: var(--space-sm);"></div>
+        </div>
+
+        <div class="viz-frame" style="justify-content: center; align-items: center;">
+          <svg viewBox="0 0 320 170" width="100%" height="170" role="img" aria-hidden="true">
+            <circle cx="80" cy="85" r="34" fill="var(--primary-container)" />
+            <circle cx="80" cy="76" r="14" fill="var(--surface-container-low)" />
+            <path d="M58 110 C64 94 96 94 102 110" fill="var(--surface-container-low)" />
+            <text x="80" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">年長者與鄰居</text>
+            <!-- Speech bubble -->
+            <rect x="132" y="26" width="170" height="72" rx="18" fill="var(--surface-container-low)" />
+            <text id="l1-cartoon-bubble" x="217" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">「參加俱樂部後，</text>
+            <text x="217" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">接下來發生了什麼事？」</text>
+            <rect x="148" y="114" width="140" height="28" rx="14" fill="var(--tertiary)" />
+            <text x="218" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">追問因果 · 不誘導</text>
+          </svg>
+        </div>
+      </div>
+
+      <div id="l1-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+
+      <div class="toolbar-row">
+        <button type="button" id="l1-submit-btn" class="btn btn-primary" onclick="submitLab1()">提交實驗室 1 決策</button>
+        <button type="button" class="btn btn-ghost" onclick="selectLab(2)">前往實驗室 2 →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LAB 2: Principle 2                                        -->
+    <!-- ========================================================= -->
+    <section id="lab-panel-2" class="card card-sky lab-panel" aria-label="實驗室二：了解發生了哪些改變">
+      <div class="lab-header">
+        <div>
+          <span class="badge badge-sky">原則 2 · 對應步驟二：描繪成果事件鏈</span>
+          <h2>實驗室 2：描繪正負面成果事件鏈</h2>
+          <p class="muted">從「投入 → 活動 → 產出 → 初期改變 → 中期改變 → 最終成果」，理解改變如何逐步發生，並區分中間改變與最終成果，避免重複計算。</p>
+        </div>
+        <span id="l2-score-badge" class="badge badge-grape tabular">配分：14 分</span>
+      </div>
+
+      <!-- Part A: Wheels-to-Meals Event Chain -->
+      <div class="well">
+        <h3>任務 A：組裝《行動餐車》事件鏈與避免重複計算</h3>
+        <p class="muted" style="margin-bottom: var(--space-md);">午餐俱樂部提供團體運動與熱食產出後，年長者依次經歷了哪三個階段的改變？</p>
+        <div class="card-grid" style="margin-bottom: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="l2-w2m-s1">步驟 1 · 初期改變</label>
+            <select id="l2-w2m-s1" class="select-pill">
+              <option value="">請選擇初期改變…</option>
+              <option value="health">年長者更健康（體能變好）</option>
+              <option value="falls">跌倒次數減少</option>
+              <option value="hospital">就醫住院次數減少</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="l2-w2m-s2">步驟 2 · 中期改變</label>
+            <select id="l2-w2m-s2" class="select-pill">
+              <option value="">請選擇中期改變…</option>
+              <option value="health">年長者更健康（體能變好）</option>
+              <option value="falls">跌倒次數減少</option>
+              <option value="hospital">就醫住院次數減少</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="l2-w2m-s3">步驟 3 · 最終成果</label>
+            <select id="l2-w2m-s3" class="select-pill">
+              <option value="">請選擇最終成果…</option>
+              <option value="health">年長者更健康（體能變好）</option>
+              <option value="falls">跌倒次數減少</option>
+              <option value="hospital">就醫住院次數減少</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group" style="max-width: 680px;">
+          <label class="field-label" for="l2-doublecount-select">重複計算檢核：10 人參與培訓皆取得證照，其中 5 人成功就業。對這 5 人進行定價時應如何處理？</label>
+          <select id="l2-doublecount-select" class="select-pill">
+            <option value="">請選擇定價處理原則…</option>
+            <option value="both">同時為這 5 人的「證照」與「就業」定價加總</option>
+            <option value="final_only">僅針對「就業」最終成果定價，避免將事件鏈中的中間成果重複計算</option>
+            <option value="ignore">僅計算取得證照的 10 人，忽略就業結果</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Part B: 4 Worksheet Archetypes Interactive Builder -->
+      <div class="well">
+        <div class="lab-header" style="margin-bottom: var(--space-sm);">
+          <div>
+            <h3>任務 B：《SROI 成果事件鏈學習單》四種型態演練</h3>
+            <p class="muted">切換四種事件鏈型態，為每張學習單指派正確的路徑特徵與最終待估值成果。</p>
+          </div>
+        </div>
+
+        <div id="l2-ws-tabs" class="lab-pills" style="margin-bottom: var(--space-md);">
+          <button type="button" id="l2-tab-0" class="lab-pill active" onclick="switchL2Case(0)">案例一：單一路徑</button>
+          <button type="button" id="l2-tab-1" class="lab-pill" onclick="switchL2Case(1)">案例二：正負並存</button>
+          <button type="button" id="l2-tab-2" class="lab-pill" onclick="switchL2Case(2)">案例三：分岔路徑</button>
+          <button type="button" id="l2-tab-3" class="lab-pill" onclick="switchL2Case(3)">案例四：匯流路徑</button>
+        </div>
+
+        <div class="two-col">
+          <div id="l2-stage-inputs" style="display: grid; gap: var(--space-md);"></div>
+          <div class="viz-frame" style="min-height: 240px;">
+            <span class="field-label">動態事件鏈圖譜（＋ 正面 ／ － 負面）</span>
+            <svg id="l2-chain-canvas" viewBox="0 0 460 210" width="100%" height="210" role="img" aria-label="成果事件鏈視覺化圖譜"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="l2-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+
+      <div class="toolbar-row">
+        <button type="button" id="l2-submit-btn" class="btn btn-primary" onclick="submitLab2()">提交實驗室 2 事件鏈</button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" onclick="selectLab(1)">← 上一關</button>
+          <button type="button" class="btn btn-ghost" onclick="selectLab(3)">前往實驗室 3 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LAB 3: Principle 3                                        -->
+    <!-- ========================================================= -->
+    <section id="lab-panel-3" class="card card-grape lab-panel" aria-label="實驗室三：為重要成果定價">
+      <div class="lab-header">
+        <div>
+          <span class="badge">原則 3 · 對應步驟三：財務代理變數決策模式</span>
+          <h2>實驗室 3：為重要成果定價</h2>
+          <p class="muted">透過財務代理變數（Financial Proxy）估算沒有市場價格的社會與環境改變，展現各項成果對利害關係人的相對重要性。</p>
+        </div>
+        <span id="l3-score-badge" class="badge badge-grape tabular">配分：12 分</span>
+      </div>
+
+      <div class="two-col">
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="well">
+            <div class="field-group">
+              <label class="field-label" for="l3-d1">決策 1｜案例一（銀髮數位培力）：45 位長者能獨立線上掛號，對「生活自主性提升」應選哪個代理變數？</label>
+              <select id="l3-d1" class="select-pill" onchange="updateL3Scale()">
+                <option value="">請選擇估值決策…</option>
+                <option value="proxy_valid">參照「長者陪診服務或時間自主節省年價值」NT$3,000 / 人·年</option>
+                <option value="too_high">主觀假設智慧型手機帶來的終生財富 NT$80,000 / 人·年</option>
+                <option value="cost_only">僅以課程紙本講義影印費 NT$40 / 人 計價</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="well">
+            <div class="field-group">
+              <label class="field-label" for="l3-d2">決策 2｜案例二（學生志工陪伴）：12 位志工因排班產生疲勞與時間壓力，估值時應如何處理？</label>
+              <select id="l3-d2" class="select-pill" onchange="updateL3Scale()">
+                <option value="">請選擇負面成果處理…</option>
+                <option value="neg_value">依身心恢復／超時壓力代理價值以「負值 NT$-1,000 / 人」計入總成果</option>
+                <option value="omit">為避免拉低 SROI 比率，將負面成果移出估值表</option>
+                <option value="zero">列為文字備註但價值設為 NT$0</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="well">
+            <div class="field-group">
+              <label class="field-label" for="l3-d3">決策 3｜案例三（社區共學據點）：A「社會孤立降低」與 B「心理福祉提升」可能重疊，定價時必須怎麼做？</label>
+              <select id="l3-d3" class="select-pill" onchange="updateL3Scale()">
+                <option value="">請選擇避免重疊策略…</option>
+                <option value="double_add">只要訪談有人提到就各自全額加總，不需檢查指標重疊</option>
+                <option value="check_overlap">檢核問卷指標與構念邊界；若無法證明獨立，採用保守估值方案</option>
+                <option value="drop_all">因難以證明完全獨立，兩項成果全部刪除</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-frame" style="min-height: 300px; justify-content: center;">
+          <span class="field-label">價值天平模擬器（反映決策對估值合理性之影響）</span>
+          <svg id="l3-scale-svg" viewBox="0 0 340 240" width="100%" height="240" role="img" aria-label="財務代理變數價值天平">
+            <rect x="155" y="65" width="30" height="135" rx="15" fill="var(--secondary)" />
+            <rect x="95" y="190" width="150" height="22" rx="11" fill="var(--on-surface)" />
+            <g id="l3-scale-beam" transform="rotate(0 170 70)">
+              <rect x="45" y="64" width="250" height="12" rx="6" fill="var(--primary)" />
+              <circle cx="170" cy="70" r="14" fill="var(--primary-container)" />
+              <!-- Left pan: Positive outcomes -->
+              <line x1="70" y1="70" x2="70" y2="120" stroke="var(--outline)" stroke-width="3" />
+              <rect x="28" y="120" width="84" height="30" rx="15" fill="var(--tertiary)" />
+              <text x="70" y="139" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">正面效益</text>
+              <!-- Right pan: Negative & Rigor -->
+              <line x1="270" y1="70" x2="270" y2="120" stroke="var(--outline)" stroke-width="3" />
+              <rect x="228" y="120" width="84" height="30" rx="15" fill="var(--primary-container)" />
+              <text x="270" y="139" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">負面與保守校準</text>
+            </g>
+            <text id="l3-scale-caption" x="170" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="var(--primary)">請完成左側三項財務代理決策</text>
+          </svg>
+        </div>
+      </div>
+
+      <div id="l3-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+
+      <div class="toolbar-row">
+        <button type="button" id="l3-submit-btn" class="btn btn-primary" onclick="submitLab3()">提交實驗室 3 定價決策</button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" onclick="selectLab(2)">← 上一關</button>
+          <button type="button" class="btn btn-ghost" onclick="selectLab(4)">前往實驗室 4 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LAB 4: Principle 4                                        -->
+    <!-- ========================================================= -->
+    <section id="lab-panel-4" class="card lab-panel" aria-label="實驗室四：只納入重大事項">
+      <div class="lab-header">
+        <div>
+          <span class="badge">原則 4 · 重大性檢驗（相關性 Relevance ＋ 重要性 Significance）</span>
+          <h2>實驗室 4：重大事項過濾實驗室</h2>
+          <p class="muted">重大成果必須「影響決策」，需兼顧質性「相關性」與量化「重要性」（成果深度、規模、期間、因果影響、影響價值）。</p>
+        </div>
+        <span id="l4-score-badge" class="badge badge-grape tabular">配分：12 分</span>
+      </div>
+
+      <div id="l4-cards-grid" class="card-grid"></div>
+
+      <div id="l4-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+
+      <div class="toolbar-row">
+        <button type="button" id="l4-submit-btn" class="btn btn-primary" onclick="submitLab4()">提交重大性篩選結果</button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" onclick="selectLab(3)">← 上一關</button>
+          <button type="button" class="btn btn-ghost" onclick="selectLab(5)">前往實驗室 5 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LAB 5: Principle 5 & Steps 4-5                            -->
+    <!-- ========================================================= -->
+    <section id="lab-panel-5" class="card card-sky lab-panel" aria-label="實驗室五：不過份誇大成果與計算SROI">
+      <div class="lab-header">
+        <div>
+          <span class="badge badge-sky">原則 5 · 步驟四影響力因子分析 ＆ 步驟五計算 SROI</span>
+          <h2>實驗室 5：影響力減法塔與 SROI 四案例計算實戰</h2>
+          <p class="muted">影響（Impact）是活動真正造成的改變，必須扣除無謂因子（沒有我們也會發生）、歸因（他人貢獻）與替代（排擠效果），避免誇大成果（Impact Washing）。</p>
+        </div>
+        <span id="l5-score-badge" class="badge badge-grape tabular">配分：16 分（每案例 4 分）</span>
+      </div>
+
+      <!-- Case Switcher -->
+      <div id="l5-case-tabs" class="lab-pills">
+        <button type="button" id="l5-tab-0" class="lab-pill active" onclick="switchL5Case(0)">案例一：單一路徑</button>
+        <button type="button" id="l5-tab-1" class="lab-pill" onclick="switchL5Case(1)">案例二：正負並存</button>
+        <button type="button" id="l5-tab-2" class="lab-pill" onclick="switchL5Case(2)">案例三：分岔路徑</button>
+        <button type="button" id="l5-tab-3" class="lab-pill" onclick="switchL5Case(3)">案例四：匯流路徑</button>
+      </div>
+
+      <div class="two-col">
+        <!-- Left: Scenario + Interactive Worksheet Inputs -->
+        <div class="well" style="display: grid; gap: var(--space-md);">
+          <div id="l5-case-brief"></div>
+
+          <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));">
+            <div class="field-group">
+              <label class="field-label" for="l5-in-unadj">未調整成果總值（NT$）</label>
+              <input id="l5-in-unadj" class="input-pill tabular" type="number" step="100" oninput="refreshL5LiveChart()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="l5-in-dw">無謂因子率（%）</label>
+              <input id="l5-in-dw" class="input-pill tabular" type="number" min="0" max="100" oninput="refreshL5LiveChart()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="l5-in-attr">歸因率（%）</label>
+              <input id="l5-in-attr" class="input-pill tabular" type="number" min="0" max="100" oninput="refreshL5LiveChart()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="l5-in-disp">替代率（%）</label>
+              <input id="l5-in-disp" class="input-pill tabular" type="number" min="0" max="100" oninput="refreshL5LiveChart()">
+            </div>
+          </div>
+
+          <div id="l5-case2-neg-box" class="well-high" style="display: none;">
+            <span class="field-label">案例二負面成果 B 欄（12 位志工 × -NT$1,000；無謂 0%、歸因 10%、替代 0%）</span>
+            <div class="card-grid" style="margin-top: var(--space-xs); grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));">
+              <div class="field-group">
+                <label class="field-label" for="l5-in-neg-unadj">負面未調整值（NT$，負數）</label>
+                <input id="l5-in-neg-unadj" class="input-pill tabular" type="number" step="100" oninput="refreshL5LiveChart()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="l5-in-neg-attr">負面歸因率（%）</label>
+                <input id="l5-in-neg-attr" class="input-pill tabular" type="number" min="0" max="100" oninput="refreshL5LiveChart()">
+              </div>
+            </div>
+          </div>
+
+          <div id="l5-case3-b-box" class="well-high" style="display: none;">
+            <span class="field-label">案例三成果 B「心理福祉提升」（25 人 × NT$2,000；無謂 10%、歸因 20%、替代 0%）</span>
+            <div class="card-grid" style="margin-top: var(--space-xs); grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));">
+              <div class="field-group">
+                <label class="field-label" for="l5-in-b-unadj">成果 B 未調整（NT$）</label>
+                <input id="l5-in-b-unadj" class="input-pill tabular" type="number" step="100" oninput="refreshL5LiveChart()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="l5-in-b-dw">B 無謂因子（%）</label>
+                <input id="l5-in-b-dw" class="input-pill tabular" type="number" min="0" max="100" oninput="refreshL5LiveChart()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="l5-in-b-attr">B 歸因率（%）</label>
+                <input id="l5-in-b-attr" class="input-pill tabular" type="number" min="0" max="100" oninput="refreshL5LiveChart()">
+              </div>
+            </div>
+          </div>
+
+          <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));">
+            <div class="field-group">
+              <label class="field-label" for="l5-in-adj">學生計算：調整後總成果現值（NT$）</label>
+              <input id="l5-in-adj" class="input-pill tabular" type="number" placeholder="請依公式計算填入">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="l5-in-sroi">學生計算：SROI 比率（X : 1，填至小數二位）</label>
+              <input id="l5-in-sroi" class="input-pill tabular" type="number" step="0.01" placeholder="例如：1.08">
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="l5-submit-btn" class="btn btn-primary" onclick="submitLab5Case()">驗證本案例計算</button>
+            <button type="button" class="btn btn-ghost" onclick="fillLab5Assumptions()">帶入教學假設參數</button>
+          </div>
+        </div>
+
+        <!-- Right: Waterfall Viz & Sensitivity Analysis -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="viz-frame" style="min-height: 250px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="field-label">影響力因子扣減瀑布圖（即時試算預覽）</span>
+              <span id="l5-live-preview-badge" class="badge tabular">試算 SROI：-- : 1</span>
+            </div>
+            <svg id="l5-waterfall-svg" viewBox="0 0 420 215" width="100%" height="215" role="img" aria-label="影響力因子扣減瀑布圖"></svg>
+          </div>
+
+          <div class="well">
+            <h3>敏感度分析實驗：SROI 是「區間」而非單一絕對值</h3>
+            <p class="muted" style="margin-bottom: var(--space-sm);">例如《稻田裡的餐桌計畫》SROI 為 4.4:1，敏感度分析區間介於 4.32 至 6.00 元。拖曳下方無謂因子變化幅度，觀察本案例 SROI 區間變化：</p>
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: var(--space-sm); align-items: end;">
+              <div class="field-group">
+                <label class="field-label" for="l5-sens-slider">敏感度測試：無謂因子變動（±20%）</label>
+                <input id="l5-sens-slider" type="range" min="-20" max="20" value="0" oninput="syncSensFromSlider(this.value)" style="width: 100%; accent-color: var(--primary); min-height: 44px;">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="l5-sens-number">調整 (%)</label>
+                <input id="l5-sens-number" class="input-pill tabular" type="number" min="-20" max="20" value="0" oninput="syncSensFromNumber(this.value)">
+              </div>
+            </div>
+            <p id="l5-sens-readout" class="tabular" style="font-weight: 800; color: var(--primary); margin: var(--space-sm) 0 0 0;">敏感度模擬區間：調整參數以查看 SROI 區間</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="l5-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+
+      <div class="toolbar-row">
+        <span id="l5-cases-status" class="field-label tabular">已完成案例：0 / 4</span>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" onclick="selectLab(4)">← 上一關</button>
+          <button type="button" class="btn btn-ghost" onclick="selectLab(6)">前往實驗室 6 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LAB 6: Principle 6 (Wheels-to-Meals Impact Map)           -->
+    <!-- ========================================================= -->
+    <section id="lab-panel-6" class="card card-grape lab-panel" aria-label="實驗室六：保持透明公開與行動餐車影響力地圖">
+      <div class="lab-header">
+        <div>
+          <span class="badge">原則 6 · 步驟六：報告、影響力地圖與決策索引</span>
+          <h2>實驗室 6：建置《行動餐車 Wheels-to-Meals》完整影響力地圖</h2>
+          <p class="muted">透明公開要求揭露正面與負面結果、完整公式、決策過程索引（含納入與排除理由），並編製適用於廣泛讀者的報告摘要。</p>
+        </div>
+        <span id="l6-score-badge" class="badge badge-grape tabular">配分：12 分</span>
+      </div>
+
+      <div class="table-wrap">
+        <table id="l6-impact-map-table" class="sticker-table">
+          <thead>
+            <tr>
+              <th>利害關係人</th>
+              <th>投入 (Inputs)</th>
+              <th>產出 (Outputs)</th>
+              <th>成果事件鏈與指標 (Outcomes)</th>
+              <th>財務代理定價</th>
+              <th>影響力因子與調整後價值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>參加午餐俱樂部的年長者與身心障礙者</td>
+              <td>參與活動時間、部分餐費貢獻</td>
+              <td>
+                <label class="field-label" for="l6-cell-1">補齊年度核心產出</label>
+                <select id="l6-cell-1" class="select-pill">
+                  <option value="">請選擇產出項目…</option>
+                  <option value="meals_7500">每年 7,500 份熱食、30 人接送、團體運動與課程</option>
+                  <option value="meals_100">僅發放 100 張折價券</option>
+                </select>
+              </td>
+              <td>
+                <label class="field-label" for="l6-cell-2">體能提升之最終成果</label>
+                <select id="l6-cell-2" class="select-pill">
+                  <option value="">請選擇最終成果…</option>
+                  <option value="less_hospital">跌倒次數減少 → 就醫次數減少</option>
+                  <option value="only_exercise">僅記錄出席運動課程次數</option>
+                </select>
+              </td>
+              <td>減少急性住院與門診照護成本代理價值</td>
+              <td>已扣除無謂因子並依事件鏈單次計價（避免重複計算）</td>
+            </tr>
+            <tr>
+              <td>年長者與身心障礙者（社交面向）</td>
+              <td>同上</td>
+              <td>每週聚會與撲克牌、手工藝團體活動</td>
+              <td>更多社交活動（加入其他社團與社區團體）</td>
+              <td>社交俱樂部會員等值費用</td>
+              <td>
+                <label class="field-label" for="l6-cell-3">問卷調查之歸因率</label>
+                <select id="l6-cell-3" class="select-pill">
+                  <option value="">請選擇歸因率…</option>
+                  <option value="attr_35">35% 歸因於朋友與其他組織推薦</option>
+                  <option value="attr_0">0%（全部歸功於行動餐車）</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label class="field-label" for="l6-cell-4">新增利害關係人欄位</label>
+                <select id="l6-cell-4" class="select-pill">
+                  <option value="">請選擇新增對象…</option>
+                  <option value="neighbors">參與者的鄰居（受非預期影響）</option>
+                  <option value="tourists">外地觀光客</option>
+                </select>
+              </td>
+              <td>原本投入的社區探視與代購時間（減少）</td>
+              <td>年長者改赴午餐俱樂部用餐</td>
+              <td>鄰居對年長者的關心逐漸減少（非預期負面成果）</td>
+              <td>社區互助關係減損代理指標（負值考量）</td>
+              <td>須納入影響力地圖與報告書揭露，不可隱匿</td>
+            </tr>
+            <tr>
+              <td>英國國民保健署 NHS（決策過程索引紀錄）</td>
+              <td>無納入</td>
+              <td>無納入</td>
+              <td>雖潛在受惠，但因小規模專案資源有限而排除</td>
+              <td>不適用（已於 Decision Index 記錄排除依據）</td>
+              <td>透明揭露分析邊界，避免過度宣稱</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="well">
+        <h3>原則六 SROI 報告書必備揭露檢核（請勾選所有符合規範之項目）</h3>
+        <div class="card-grid" style="margin-top: var(--space-sm);">
+          <label class="choice-option"><input type="checkbox" id="l6-chk-0"><span>1. 組織背景與活動/期間範疇界定</span></label>
+          <label class="choice-option"><input type="checkbox" id="l6-chk-1"><span>2. 決策過程索引（含納入與排除對象及理由）</span></label>
+          <label class="choice-option"><input type="checkbox" id="l6-chk-2"><span>3. 完整影響力地圖與財務代理變數對照</span></label>
+          <label class="choice-option"><input type="checkbox" id="l6-chk-3"><span>4. 利害關係人質性引述與案例故事</span></label>
+          <label class="choice-option"><input type="checkbox" id="l6-chk-4"><span>5. 計算詳情與敏感度分析（區間影響）</span></label>
+          <label class="choice-option"><input type="checkbox" id="l6-chk-5"><span>6. 中立措辭，同時揭露正面與負面結果</span></label>
+        </div>
+      </div>
+
+      <div id="l6-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+
+      <div class="toolbar-row">
+        <button type="button" id="l6-submit-btn" class="btn btn-primary" onclick="submitLab6()">提交影響力地圖與揭露檢核</button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" onclick="selectLab(5)">← 上一關</button>
+          <button type="button" class="btn btn-ghost" onclick="selectLab(7)">前往實驗室 7 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LAB 7: Principle 7                                        -->
+    <!-- ========================================================= -->
+    <section id="lab-panel-7" class="card lab-panel" aria-label="實驗室七：驗證分析成果">
+      <div class="lab-header">
+        <div>
+          <span class="badge">原則 7 · 步驟六：獨立審查、兩層次驗證與迷思破解</span>
+          <h2>實驗室 7：驗證分析成果</h2>
+          <p class="muted">確保報告中的假設、判斷與資料經過適當審查，並破除「把 SROI 當成數字比賽」的常見迷思。</p>
+        </div>
+        <span id="l7-score-badge" class="badge badge-grape tabular">配分：10 分</span>
+      </div>
+
+      <div class="two-col">
+        <div class="well" style="display: grid; gap: var(--space-md);">
+          <h3>任務 A：驗證分析成果的兩個審查層次</h3>
+          <div class="field-group">
+            <label class="field-label" for="l7-layer-1">第一層審查內容為何？</label>
+            <select id="l7-layer-1" class="select-pill">
+              <option value="">請選擇第一層審查…</option>
+              <option value="principles">審查 SROI 分析過程是否符合 SROI 各原則</option>
+              <option value="tax">僅審查組織財務報表是否繳稅</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="l7-layer-2">第二層審查（更完整之獨立保證）包含什麼？</label>
+            <select id="l7-layer-2" class="select-pill">
+              <option value="">請選擇第二層審查…</option>
+              <option value="both">既審查原則，又檢驗原始資料與受影響者參與</option>
+              <option value="design">僅檢查報告排版美化</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="well" style="display: grid; gap: var(--space-md);">
+          <h3>任務 B：《蒲公英品格課》驗證三步驟與比率迷思</h3>
+          <div class="field-group">
+            <label class="field-label" for="l7-seq-1">驗證順序 Step 1</label>
+            <select id="l7-seq-1" class="select-pill">
+              <option value="">請選擇第一步…</option>
+              <option value="stakeholder">向學校師生、志工說明評價過程，確認成果因果關係</option>
+              <option value="improve">利用驗證結論改善教學與服務流程</option>
+              <option value="svi">送交英國國際社會價值協會（SVI）審查並公開報告</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="l7-seq-2">驗證順序 Step 2</label>
+            <select id="l7-seq-2" class="select-pill">
+              <option value="">請選擇第二步…</option>
+              <option value="stakeholder">向學校師生、志工說明評價過程，確認成果因果關係</option>
+              <option value="improve">利用驗證結論改善教學與服務流程</option>
+              <option value="svi">送交英國國際社會價值協會（SVI）審查並公開報告</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="l7-seq-3">驗證順序 Step 3</label>
+            <select id="l7-seq-3" class="select-pill">
+              <option value="">請選擇第三步…</option>
+              <option value="stakeholder">向學校師生、志工說明評價過程，確認成果因果關係</option>
+              <option value="improve">利用驗證結論改善教學與服務流程</option>
+              <option value="svi">送交英國國際社會價值協會（SVI）審查並公開報告</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="l7-myth-select">迷思判別：甲機構 SROI 為 4.4:1，乙機構為 1.8:1，能否直接斷言甲機構績效較佳？</label>
+            <select id="l7-myth-select" class="select-pill">
+              <option value="">請選擇正確判讀…</option>
+              <option value="no_compare">不能單獨比較比率；不同組織利害關係人與假設不同，應比較自身隨時間的變化</option>
+              <option value="yes_higher">可以，SROI 比率越高永遠代表社會表現越好</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="l7-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+
+      <div class="toolbar-row">
+        <button type="button" id="l7-submit-btn" class="btn btn-primary" onclick="submitLab7()">提交實驗室 7 驗證答案</button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" onclick="selectLab(6)">← 上一關</button>
+          <button type="button" class="btn btn-ghost" onclick="selectLab(8)">前往實驗室 8 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LAB 8: Principle 8                                        -->
+    <!-- ========================================================= -->
+    <section id="lab-panel-8" class="card card-sky lab-panel" aria-label="實驗室八：積極回應">
+      <div class="lab-header">
+        <div>
+          <span class="badge badge-sky">原則 8 · 決策導向、精確度權衡與影響力管理常態化</span>
+          <h2>實驗室 8：積極回應與組織行動決策</h2>
+          <p class="muted">「報告只是次要結果。」原則八要求透過適時且由適當會計與報告支持的決策，極大化所有受重大影響利害關係人的福祉影響。</p>
+        </div>
+        <span id="l8-score-badge" class="badge badge-grape tabular">配分：12 分</span>
+      </div>
+
+      <div class="two-col">
+        <div class="well" style="display: grid; gap: var(--space-md);">
+          <h3>任務 A：精確度決策四構面 ＆ 案例二行動回應</h3>
+          <p class="muted">嚴謹程度取決於決策重要性，請勾選判斷精確度的四個評估構面：</p>
+          <div style="display: grid; gap: var(--space-xs);">
+            <label class="choice-option"><input type="checkbox" id="l8-acc-0"><span>對人們的影響多大（Impact on people）</span></label>
+            <label class="choice-option"><input type="checkbox" id="l8-acc-1"><span>實施成本多高（Cost of implementation）</span></label>
+            <label class="choice-option"><input type="checkbox" id="l8-acc-2"><span>決策是否容易逆轉（Reversibility）</span></label>
+            <label class="choice-option"><input type="checkbox" id="l8-acc-3"><span>若決策錯誤，人們面臨什麼風險（Consequences of being wrong）</span></label>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="l8-decision-select">決策挑戰：案例二「學生志工陪伴」因排班壓力產生負面價值，使 SROI 降至 0.65:1，顧問團隊最應採取何種回應？</label>
+            <select id="l8-decision-select" class="select-pill">
+              <option value="">請選擇管理決策…</option>
+              <option value="redesign">積極回應利害關係人痛點：重新設計輪班制度與志工支持培訓，降低負面影響並追蹤後續 SROI 改善</option>
+              <option value="hide_neg">刪掉負面訪談紀錄，讓報告呈現大於 1 的數字</option>
+              <option value="shelve">報告印出來鎖在抽屜，不做任何服務調整</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="well" style="display: grid; gap: var(--space-md);">
+          <h3>任務 B：將 SROI 嵌入組織常態化的四項關鍵規劃</h3>
+          <p class="muted">請勾選「步驟六：運用與嵌入組織」應明確列出的四項常態化條件：</p>
+          <div style="display: grid; gap: var(--space-xs);">
+            <label class="choice-option"><input type="checkbox" id="l8-embed-0"><span>定期收集資料（尤其是為成果收集資料的流程）</span></label>
+            <label class="choice-option"><input type="checkbox" id="l8-embed-1"><span>員工培訓流程（確保人員流動時知識與技能得以傳承）</span></label>
+            <label class="choice-option"><input type="checkbox" id="l8-embed-2"><span>持續監測所需的資源陳述（明確下一次分析時間表）</span></label>
+            <label class="choice-option"><input type="checkbox" id="l8-embed-3"><span>確保資料安全性（保護利害關係人的個人資料與隱私）</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div id="l8-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+
+      <div class="toolbar-row">
+        <button type="button" id="l8-submit-btn" class="btn btn-primary" onclick="submitLab8()">提交終極決策並完成挑戰</button>
+        <button type="button" class="btn btn-ghost" onclick="selectLab(7)">← 上一關</button>
+      </div>
+    </section>
+
+    <!-- 5. Capstone Score Summary & Lollipop Breakdown -->
+    <section id="summary-report-card" class="card card-grape" aria-label="成績診斷總覽">
+      <div class="lab-header" style="margin-bottom: var(--space-md);">
+        <div>
+          <span class="label-kicker">即時評量成績單 · 支援資料保存與 CSV 匯出</span>
+          <h2>各實驗室得分分布</h2>
+        </div>
+        <span id="summary-grade-badge" class="badge">學習進行中</span>
+      </div>
+
+      <div id="summary-bars-container" class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));"></div>
+
+      <p class="muted" style="margin-top: var(--space-lg); font-size: var(--label-size);">
+        資料依據：SROI 八大原則與六大步驟教學講義、英國 SROI Network《A Guide to Social Return on Investment (2012)》行動餐車案例、《SROI 成果事件鏈學習單》四型態演練、幸福果食四步法與蒲公英品格課外部驗證實務。
+      </p>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ===========================================================
+    // Core Data Definitions (Backtick literals only!)
+    // ===========================================================
+    const LAB_META = [
+      { id: 1, name: `利害關係人參與`, maxScore: 12, x: 70, y: 115 },
+      { id: 2, name: `了解發生了哪些改變`, maxScore: 14, x: 175, y: 65 },
+      { id: 3, name: `為重要成果定價`, maxScore: 12, x: 285, y: 120 },
+      { id: 4, name: `只納入重大事項`, maxScore: 12, x: 395, y: 165 },
+      { id: 5, name: `不過份誇大成果`, maxScore: 16, x: 510, y: 75 },
+      { id: 6, name: `保持透明公開`, maxScore: 12, x: 625, y: 80 },
+      { id: 7, name: `驗證分析成果`, maxScore: 10, x: 740, y: 155 },
+      { id: 8, name: `積極回應`, maxScore: 12, x: 850, y: 115 }
+    ];
+
+    const L1_STAKEHOLDERS = [
+      {
+        id: `seniors`,
+        title: `參加午餐俱樂部的年長者與身心障礙者`,
+        desc: `每週接受 7,500 份熱食、30 人接送與團體運動，體能與社交活動明顯改變。`,
+        correctInclude: true,
+        correctReason: `core_affected`,
+        reasons: [
+          { val: `core_affected`, label: `直接經歷顯著正面改變的核心受影響群體` },
+          { val: `resource_limit`, label: `資源有限故暫不納入` },
+          { val: `no_effect`, label: `未受專案影響` }
+        ]
+      },
+      {
+        id: `neighbors`,
+        title: `參與者的鄰居`,
+        desc: `長者去俱樂部後，鄰居不再經常拜訪或幫忙購物，關心逐漸減少。`,
+        correctInclude: true,
+        correctReason: `neg_unintended`,
+        reasons: [
+          { val: `neg_unintended`, label: `出現重大非預期負面改變，必須新增一欄納入分析` },
+          { val: `resource_limit`, label: `因負面影響乾脆排除` },
+          { val: `no_effect`, label: `與活動完全無關` }
+        ]
+      },
+      {
+        id: `nhs`,
+        title: `英國國民保健署（NHS）`,
+        desc: `年長者減少住院理論上有助公衛體系，但本次為小型專案、分析資源有限。`,
+        correctInclude: false,
+        correctReason: `resource_limit`,
+        reasons: [
+          { val: `core_affected`, label: `無論資源多寡都必須全面納入` },
+          { val: `resource_limit`, label: `已辨識主要利害關係人且資源有限，記錄原因後排除` },
+          { val: `neg_unintended`, label: `因為產生負面影響` }
+        ]
+      },
+      {
+        id: `passersby`,
+        title: `偶爾經過社區中心門口的路人`,
+        desc: `僅在街上短暫路過，並未參與活動也未與俱樂部互動。`,
+        correctInclude: false,
+        correctReason: `no_effect`,
+        reasons: [
+          { val: `no_effect`, label: `未對活動產生影響，亦未受活動顯著改變` },
+          { val: `neg_unintended`, label: `產生重大負面成果` },
+          { val: `core_affected`, label: `屬於核心受助對象` }
+        ]
+      }
+    ];
+
+    const L1_QUESTIONS = [
+      {
+        id: `q_lead`,
+        text: `「你參加行動餐車後，是不是覺得身體變得超級健康又快樂？」`
+      },
+      {
+        id: `q_open`,
+        text: `「參加午餐俱樂部對你的生活帶來什麼改變？那麼接下來發生了什麼事？（So what happens next?）」`
+      },
+      {
+        id: `q_closed`,
+        text: `「請在 1 到 5 分之間勾選滿意度，不需要分享其他事件經過。」`
+      }
+    ];
+
+    const L2_WORKSHEET_CASES = [
+      {
+        id: 0,
+        title: `案例一｜單一路徑：銀髮數位培力（USR 團隊）`,
+        context: `60 位長者完成手機生活應用課程；其中 45 位能獨立使用線上掛號。「數位操作能力提升」是中間改變，「生活自主性提升」為待估值的最終成果。`,
+        correctPattern: `single`,
+        correctFinal: `autonomy`,
+        patternOptions: [
+          { val: `single`, label: `單一路徑（線性因果匯至單一最終成果）` },
+          { val: `bidirectional`, label: `正負並存（同一活動分岔正負兩條鏈）` },
+          { val: `fork`, label: `分岔路徑（單一活動通往多項最終成果）` },
+          { val: `converge`, label: `匯流路徑（多項中間改變共同支持一最終成果）` }
+        ],
+        finalOptions: [
+          { val: `digital_skill`, label: `數位操作能力提升（中間改變，不單獨重複定價）` },
+          { val: `autonomy`, label: `生活自主性提升（45 人，待估值最終成果 ＋）` }
+        ],
+        nodes: [
+          { label: `60位長者修課`, tag: `產出`, sign: `+` },
+          { label: `數位操作能力提升`, tag: `中間改變`, sign: `+` },
+          { label: `獨立線上掛號`, tag: `中期行為`, sign: `+` },
+          { label: `生活自主性提升`, tag: `最終成果`, sign: `+` }
+        ]
+      },
+      {
+        id: 1,
+        title: `案例二｜正負並存：學生志工陪伴長者`,
+        context: `40 位志工中，30 位獲得「可轉移的溝通能力」；另有 12 位因活動排班而產生「顯著疲勞與時間壓力」。兩項改變可能同時發生在同一人身上。`,
+        correctPattern: `bidirectional`,
+        correctFinal: `both_pos_neg`,
+        patternOptions: [
+          { val: `single`, label: `單一路徑` },
+          { val: `bidirectional`, label: `正負並存（同一活動分岔出正面＋與負面－兩條事件鏈）` },
+          { val: `fork`, label: `分岔路徑` },
+          { val: `converge`, label: `匯流路徑` }
+        ],
+        finalOptions: [
+          { val: `pos_only`, label: `僅納入 30 位志工的正面溝通能力` },
+          { val: `both_pos_neg`, label: `正面「可轉移溝通能力(＋)」與負面「顯著疲勞與時間壓力(－)」皆納入` }
+        ],
+        nodes: [
+          { label: `40位志工排班陪伴`, tag: `活動/產出`, sign: `+` },
+          { label: `跨世代互動練習`, tag: `正面鏈`, sign: `+` },
+          { label: `可轉移溝通能力(30人)`, tag: `最終成果＋`, sign: `+` },
+          { label: `排班時間壓力與疲勞(12人)`, tag: `最終成果－`, sign: `-` }
+        ]
+      },
+      {
+        id: 2,
+        title: `案例三｜分岔路徑：社區共學據點`,
+        context: `社區共學據點讓高齡者持續參與活動。訪談辨識兩項可能不同的最終成果：A「社會孤立降低」及 B「心理福祉提升」。兩者須檢查是否重疊。`,
+        correctPattern: `fork`,
+        correctFinal: `fork_ab`,
+        patternOptions: [
+          { val: `single`, label: `單一路徑` },
+          { val: `bidirectional`, label: `正負並存` },
+          { val: `fork`, label: `分岔路徑（單一據點活動通往 A 與 B 兩項最終成果）` },
+          { val: `converge`, label: `匯流路徑` }
+        ],
+        finalOptions: [
+          { val: `fork_ab`, label: `同時追蹤 A 社會孤立降低(＋) 與 B 心理福祉提升(＋) 並檢驗獨立性` },
+          { val: `merge_blind`, label: `無條件合併且不需檢驗重疊度` }
+        ],
+        nodes: [
+          { label: `高齡者持續參與共學`, tag: `產出`, sign: `+` },
+          { label: `建立同儕人際連結`, tag: `分支 A`, sign: `+` },
+          { label: `社會孤立降低(35人)`, tag: `最終成果 A`, sign: `+` },
+          { label: `心理福祉提升(25人)`, tag: `最終成果 B`, sign: `+` }
+        ]
+      },
+      {
+        id: 3,
+        title: `案例四｜匯流路徑：USR 數位陪伴計畫`,
+        context: `計畫使長者的 ① 手機操作技能、② 數位使用信心、③ 網路資訊辨識能力同步改善，共同匯流支持同一項最終成果「數位生活自主性提升」。`,
+        correctPattern: `converge`,
+        correctFinal: `converge_one`,
+        patternOptions: [
+          { val: `single`, label: `單一路徑` },
+          { val: `bidirectional`, label: `正負並存` },
+          { val: `fork`, label: `分岔路徑` },
+          { val: `converge`, label: `匯流路徑（多項中間改變匯流至單一最終成果）` }
+        ],
+        finalOptions: [
+          { val: `val_three`, label: `對 ①、②、③ 三項中間改變分別個別定價後加總` },
+          { val: `converge_one`, label: `三項中間改變僅作為支持證據，統一對最終成果「數位生活自主性提升(40人)」定價` }
+        ],
+        nodes: [
+          { label: `①手機操作技能`, tag: `中間改變`, sign: `+` },
+          { label: `②數位使用信心`, tag: `中間改變`, sign: `+` },
+          { label: `③資訊辨識能力`, tag: `中間改變`, sign: `+` },
+          { label: `數位生活自主性提升(40人)`, tag: `匯流最終成果`, sign: `+` }
+        ]
+      }
+    ];
+
+    const L4_ITEMS = [
+      {
+        id: `m1`,
+        title: `年長者因體能改善而就醫次數減少`,
+        desc: `多人反覆訪談證實減少進出醫院，對長輩與家屬影響顯著且價值大。`,
+        correctInclude: true,
+        correctReason: `both_rel_sig`
+      },
+      {
+        id: `m2`,
+        title: `鄰居對年長者的日常關心逐漸減少`,
+        desc: `非預期但真實發生於參與者周邊的重要負面改變，影響社區支持網絡。`,
+        correctInclude: true,
+        correctReason: `neg_material`
+      },
+      {
+        id: `m3`,
+        title: `現場背景輕音樂讓 3 位長輩覺得悅耳`,
+        desc: `僅輕微感受、持續期間極短，對任何資源配置或服務改善決策毫無影響。`,
+        correctInclude: false,
+        correctReason: `not_significant`
+      },
+      {
+        id: `m4`,
+        title: `志工午餐便當包裝紙顏色偏好改變`,
+        desc: `與利害關係人福祉及專案影響力目標無關，不具相關性。`,
+        correctInclude: false,
+        correctReason: `not_relevant`
+      }
+    ];
+
+    const L5_CASES = [
+      {
+        id: 0,
+        title: `案例一｜單一路徑：銀髮數位培力`,
+        desc: `投入 NT$90,000；最終成果 45 人 × NT$3,000 / 人·年；無謂因子 20%、歸因 10%、替代 0%。`,
+        inputTotal: 90000,
+        hasNeg: false,
+        hasB: false,
+        defaults: { unadj: 135000, dw: 20, attr: 10, disp: 0 },
+        ansAdj: 97200,
+        ansSroi: 1.08
+      },
+      {
+        id: 1,
+        title: `案例二｜正負並存：學生志工陪伴`,
+        desc: `投入 NT$50,000；正面 A：30 人 × NT$2,000（無謂 10%、歸因 20%、替代 0%）；負面 B：12 人 × (-NT$1,000)（無謂 0%、歸因 10%、替代 0%）。`,
+        inputTotal: 50000,
+        hasNeg: true,
+        hasB: false,
+        defaults: { unadj: 60000, dw: 10, attr: 20, disp: 0, negUnadj: -12000, negAttr: 10 },
+        ansAdj: 32400,
+        ansSroi: 0.65
+      },
+      {
+        id: 2,
+        title: `案例三｜分岔路徑：社區共學據點（假設獨立）`,
+        desc: `投入 NT$100,000；A 社會孤立降低：35 人 × NT$3,000（無謂 20%、歸因 10%）；B 心理福祉提升：25 人 × NT$2,000（無謂 10%、歸因 20%）；替代均 0%。`,
+        inputTotal: 100000,
+        hasNeg: false,
+        hasB: true,
+        defaults: { unadj: 105000, dw: 20, attr: 10, disp: 0, bUnadj: 50000, bDw: 10, bAttr: 20 },
+        ansAdj: 111600,
+        ansSroi: 1.12
+      },
+      {
+        id: 3,
+        title: `案例四｜匯流路徑：USR 數位陪伴計畫`,
+        desc: `投入 NT$80,000；三項中間改變匯流至單一最終成果 40 人 × NT$3,500；無謂因子 25%、歸因 20%、替代 0%。`,
+        inputTotal: 80000,
+        hasNeg: false,
+        hasB: false,
+        defaults: { unadj: 140000, dw: 25, attr: 20, disp: 0 },
+        ansAdj: 84000,
+        ansSroi: 1.05
+      }
+    ];
+
+    // ===========================================================
+    // Application State
+    // ===========================================================
+    function createInitialState() {
+      return {
+        studentName: ``,
+        activeLab: 1,
+        elapsedSeconds: 0,
+        completedAt: ``,
+        labScores: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0 },
+        labDone: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false },
+        firstAttemptMap: {},
+        wrongAttempts: 0,
+        decisions: {},
+        l1Include: { seniors: true, neighbors: true, nhs: true, passersby: true },
+        l1Reasons: { seniors: ``, neighbors: ``, nhs: ``, passersby: `` },
+        l1Question: ``,
+        l2ActiveCase: 0,
+        l2CaseAnswers: {
+          0: { pattern: ``, final: `` },
+          1: { pattern: ``, final: `` },
+          2: { pattern: ``, final: `` },
+          3: { pattern: ``, final: `` }
+        },
+        l4Include: { m1: true, m2: true, m3: true, m4: true },
+        l4Reasons: { m1: ``, m2: ``, m3: ``, m4: `` },
+        l5ActiveCase: 0,
+        l5CaseSolved: { 0: false, 1: false, 2: false, 3: false },
+        l5UserInputs: {
+          0: { adj: ``, sroi: `` },
+          1: { adj: ``, sroi: `` },
+          2: { adj: ``, sroi: `` },
+          3: { adj: ``, sroi: `` }
+        },
+        formInputs: {}
+      };
+    }
+
+    const TRACKED_FIELD_IDS = [
+      `l2-w2m-s1`, `l2-w2m-s2`, `l2-w2m-s3`, `l2-doublecount-select`,
+      `l3-d1`, `l3-d2`, `l3-d3`,
+      `l6-cell-1`, `l6-cell-2`, `l6-cell-3`, `l6-cell-4`,
+      `l6-chk-0`, `l6-chk-1`, `l6-chk-2`, `l6-chk-3`, `l6-chk-4`, `l6-chk-5`,
+      `l7-layer-1`, `l7-layer-2`, `l7-seq-1`, `l7-seq-2`, `l7-seq-3`, `l7-myth-select`,
+      `l8-acc-0`, `l8-acc-1`, `l8-acc-2`, `l8-acc-3`,
+      `l8-decision-select`,
+      `l8-embed-0`, `l8-embed-1`, `l8-embed-2`, `l8-embed-3`
+    ];
+
+    function syncTrackedFieldsFromState() {
+      TRACKED_FIELD_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const val = appState.formInputs ? appState.formInputs[id] : undefined;
+        if (el.type === `checkbox`) {
+          el.checked = Boolean(val);
+        } else {
+          el.value = typeof val === `string` ? val : ``;
+        }
+      });
+    }
+
+    function bindTrackedFieldListeners() {
+      TRACKED_FIELD_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el || el.dataset.trackedBound === `true`) return;
+        el.dataset.trackedBound = `true`;
+        el.addEventListener(`change`, () => {
+          if (!appState.formInputs) appState.formInputs = {};
+          appState.formInputs[id] = el.type === `checkbox` ? Boolean(el.checked) : el.value;
+          persistState();
+        });
+      });
+    }
+
+    function clearAllFeedbackBoxes() {
+      for (let i = 1; i <= 8; i += 1) {
+        const fb = document.getElementById(`l${i}-feedback`);
+        if (fb) {
+          fb.className = `feedback-box`;
+          fb.innerHTML = ``;
+        }
+      }
+    }
+
+    let appState = createInitialState();
+    let timerInterval = null;
+
+    // ===========================================================
+    // Safe Persistence via Gemini Notebook Shim API
+    // ===========================================================
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        showToast(`狀態暫存異常，仍可正常計算與匯出 CSV。`, `warn`);
+      }
+    }
+
+    async function loadSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(createInitialState(), saved);
+          }
+        }
+      } catch (err) {
+        appState = createInitialState();
+      }
+    }
+
+    // ===========================================================
+    // UI Helpers & HUD Sync
+    // ===========================================================
+    function showToast(msg, type) {
+      const el = document.getElementById(`status-toast`);
+      if (!el) return;
+      el.className = `toast-banner visible ` + (type || `ok`);
+      el.textContent = msg;
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, `0`);
+      const s = String(sec % 60).padStart(2, `0`);
+      return `${m}:${s}`;
+    }
+
+    function recordAttempt(taskKey, isCorrect) {
+      if (typeof appState.firstAttemptMap[taskKey] !== `boolean`) {
+        appState.firstAttemptMap[taskKey] = isCorrect;
+      }
+      if (!isCorrect) {
+        appState.wrongAttempts += 1;
+      }
+    }
+
+    function updateHUD() {
+      const totalScore = Object.values(appState.labScores).reduce((sum, v) => sum + Number(v || 0), 0);
+      const doneCount = Object.values(appState.labDone).filter(Boolean).length;
+      const attemptValues = Object.values(appState.firstAttemptMap);
+      const firstCorrectCount = attemptValues.filter(Boolean).length;
+      const accuracyText = attemptValues.length > 0
+        ? `${Math.round((firstCorrectCount / attemptValues.length) * 100)} %`
+        : `-- %`;
+
+      const scoreEl = document.getElementById(`hud-score`);
+      if (scoreEl) scoreEl.textContent = `${totalScore} / 100`;
+
+      const accEl = document.getElementById(`hud-accuracy`);
+      if (accEl) accEl.textContent = accuracyText;
+
+      const errEl = document.getElementById(`hud-errors`);
+      if (errEl) errEl.textContent = `${appState.wrongAttempts} 次`;
+
+      const timerEl = document.getElementById(`hud-timer`);
+      if (timerEl) {
+        timerEl.textContent = appState.completedAt
+          ? `${formatTime(appState.elapsedSeconds)} (已完成)`
+          : formatTime(appState.elapsedSeconds);
+      }
+
+      const progBar = document.getElementById(`hud-progress-bar`);
+      if (progBar) progBar.style.width = `${(doneCount / 8) * 100}%`;
+
+      const progText = document.getElementById(`hud-progress-text`);
+      if (progText) progText.textContent = `${doneCount} / 8 關卡完成`;
+
+      // Update completion timestamp once all 8 labs done
+      if (doneCount === 8 && !appState.completedAt) {
+        appState.completedAt = new Date().toLocaleString(`zh-TW`);
+      }
+
+      // Update lab pills and quest nodes
+      LAB_META.forEach((meta) => {
+        const pill = document.getElementById(`nav-lab-${meta.id}`);
+        if (pill) {
+          pill.classList.toggle(`active`, appState.activeLab === meta.id);
+          pill.classList.toggle(`done`, Boolean(appState.labDone[meta.id]));
+        }
+        const node = document.getElementById(`quest-node-${meta.id}`);
+        if (node) {
+          const outerCircle = node.querySelector(`circle`);
+          if (outerCircle) {
+            outerCircle.setAttribute(
+              `fill`,
+              appState.labDone[meta.id] ? `var(--positive)` : (appState.activeLab === meta.id ? `var(--primary)` : `var(--secondary)`)
+            );
+          }
+        }
+        const badgeEl = document.getElementById(`l${meta.id}-score-badge`);
+        if (badgeEl) {
+          const earned = appState.labScores[meta.id] || 0;
+          badgeEl.textContent = appState.labDone[meta.id]
+            ? `已通關：${earned} / ${meta.maxScore} 分`
+            : `配分：${meta.maxScore} 分（目前 ${earned} 分）`;
+          badgeEl.className = `badge tabular ` + (appState.labDone[meta.id] ? `badge-done` : `badge-grape`);
+        }
+      });
+
+      const activeBadge = document.getElementById(`active-lab-badge`);
+      if (activeBadge) {
+        const activeMeta = LAB_META[appState.activeLab - 1];
+        activeBadge.textContent = `目前位於：實驗室 ${activeMeta.id} · ${activeMeta.name}`;
+      }
+
+      // Move cartoon mascot on SVG map
+      const mascot = document.getElementById(`quest-mascot-group`);
+      const targetMeta = LAB_META[appState.activeLab - 1];
+      if (mascot && targetMeta) {
+        mascot.setAttribute(`transform`, `translate(${targetMeta.x},${targetMeta.y - 47})`);
+      }
+
+      renderSummaryBars(totalScore, doneCount);
+    }
+
+    function renderSummaryBars(totalScore, doneCount) {
+      const container = document.getElementById(`summary-bars-container`);
+      if (!container) return;
+      container.innerHTML = LAB_META.map((m) => {
+        const sc = appState.labScores[m.id] || 0;
+        const pct = Math.round((sc / m.maxScore) * 100);
+        return `
+          <div class="well" style="display: grid; gap: var(--space-xs);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="field-label">Lab ${m.id} · ${m.name}</span>
+              <span class="tabular" style="font-weight: 800; color: var(--primary);">${sc}/${m.maxScore}</span>
+            </div>
+            <div class="progress-track" style="height: 12px;">
+              <div class="progress-fill" style="width: ${pct}%; background: ${appState.labDone[m.id] ? `var(--positive)` : `var(--tertiary)`};"></div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      const gradeBadge = document.getElementById(`summary-grade-badge`);
+      if (gradeBadge) {
+        if (doneCount < 8) {
+          gradeBadge.textContent = `進行中（已完成 ${doneCount}/8 關）`;
+          gradeBadge.className = `badge badge-grape`;
+        } else if (totalScore >= 90) {
+          gradeBadge.textContent = `S 級 · 首席永續影響力顧問 (${totalScore}分)`;
+          gradeBadge.className = `badge badge-done`;
+        } else if (totalScore >= 75) {
+          gradeBadge.textContent = `A 級 · 專業 SROI 分析師 (${totalScore}分)`;
+          gradeBadge.className = `badge badge-done`;
+        } else {
+          gradeBadge.textContent = `B 級 · 持續精進中 (${totalScore}分)`;
+          gradeBadge.className = `badge badge-warn`;
+        }
+      }
+    }
+
+    function selectLab(labNum) {
+      appState.activeLab = labNum;
+      for (let i = 1; i <= 8; i += 1) {
+        const panel = document.getElementById(`lab-panel-${i}`);
+        if (panel) panel.classList.toggle(`active`, i === labNum);
+      }
+      updateHUD();
+      persistState();
+    }
+
+    function updateStudentName(val) {
+      appState.studentName = val;
+      persistState();
+    }
+
+    function toggleTeacherGuide() {
+      const panel = document.getElementById(`teacher-guide-panel`);
+      if (panel) panel.classList.toggle(`visible`);
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認重置`;
+        btn.className = `btn btn-warning-armed`;
+        showToast(`請再按一次「再按一次確認重置」以清空全部進度與積分。`, `warn`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重新開始`;
+      btn.className = `btn btn-ghost`;
+      appState = createInitialState();
+      const nameInput = document.getElementById(`student-name-input`);
+      if (nameInput) nameInput.value = ``;
+      clearAllFeedbackBoxes();
+      renderAllDynamicSections();
+      selectLab(1);
+      showToast(`已重設所有實驗室進度，重新計分開始！`, `ok`);
+      persistState();
+    }
+
+    function exportScoreCSV() {
+      const totalScore = Object.values(appState.labScores).reduce((s, v) => s + Number(v || 0), 0);
+      const attemptValues = Object.values(appState.firstAttemptMap);
+      const firstCorrectCount = attemptValues.filter(Boolean).length;
+      const accuracyPct = attemptValues.length > 0
+        ? Math.round((firstCorrectCount / attemptValues.length) * 100)
+        : 0;
+      const student = (appState.studentName || `未命名學生`).replace(/,/g, ` `);
+      const completedAt = appState.completedAt || `尚未全部完成 (${new Date().toLocaleString(`zh-TW`)})`;
+
+      const rows = [
+        [`學生姓名/學號`, `總分(滿分100)`, `首次答題正確率(%)`, `錯誤次數`, `探索耗時`, `完成時間`, `Lab1`, `Lab2`, `Lab3`, `Lab4`, `Lab5`, `Lab6`, `Lab7`, `Lab8`, `關鍵決策紀錄`],
+        [
+          student,
+          totalScore,
+          `${accuracyPct}%`,
+          appState.wrongAttempts,
+          formatTime(appState.elapsedSeconds),
+          completedAt,
+          appState.labScores[1],
+          appState.labScores[2],
+          appState.labScores[3],
+          appState.labScores[4],
+          appState.labScores[5],
+          appState.labScores[6],
+          appState.labScores[7],
+          appState.labScores[8],
+          JSON.stringify(appState.decisions).replace(/,/g, `;`)
+        ]
+      ];
+      const csvContent = `\uFEFF` + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, `""`)}"`).join(`,`)).join(`\n`);
+      const filename = `Impact_Equation_SROI_成績單.csv`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        showToast(`已觸發下載「${filename}」。`, `ok`);
+      } else {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast(`已匯出「${filename}」。`, `ok`);
+      }
+    }
+
+    // ===========================================================
+    // Lab 1 Rendering & Evaluation
+    // ===========================================================
+    function renderLab1() {
+      const board = document.getElementById(`l1-stakeholder-board`);
+      if (board) {
+        board.innerHTML = L1_STAKEHOLDERS.map((sh) => {
+          const isInc = appState.l1Include[sh.id];
+          const reasonVal = appState.l1Reasons[sh.id] || ``;
+          const optsHtml = sh.reasons.map((r) =>
+            `<option value="${r.val}" ${reasonVal === r.val ? `selected` : ``}>${r.label}</option>`
+          ).join(``);
+          return `
+            <div class="well-high" style="display: grid; gap: var(--space-sm);">
+              <h3>${sh.title}</h3>
+              <p class="muted" style="font-size: var(--label-size);">${sh.desc}</p>
+              <div class="segmented" role="group" aria-label="${sh.title}納入決策">
+                <button type="button" class="seg-btn ${isInc ? `selected` : ``}" onclick="setL1Include('${sh.id}', true)">納入分析</button>
+                <button type="button" class="seg-btn ${!isInc ? `selected-alt` : ``}" onclick="setL1Include('${sh.id}', false)">記錄後排除</button>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="l1-reason-${sh.id}">判定理由</label>
+                <select id="l1-reason-${sh.id}" class="select-pill" onchange="setL1Reason('${sh.id}', this.value)">
+                  <option value="">請選擇原因…</option>
+                  ${optsHtml}
+                </select>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const qGroup = document.getElementById(`l1-question-group`);
+      if (qGroup) {
+        qGroup.innerHTML = L1_QUESTIONS.map((q) => `
+          <label class="choice-option ${appState.l1Question === q.id ? `selected` : ``}">
+            <input type="radio" name="l1-q" value="${q.id}" ${appState.l1Question === q.id ? `checked` : ``} onchange="setL1Question('${q.id}')">
+            <span>${q.text}</span>
+          </label>
+        `).join(``);
+      }
+    }
+
+    function setL1Include(id, val) {
+      appState.l1Include[id] = val;
+      renderLab1();
+      persistState();
+    }
+    function setL1Reason(id, val) {
+      appState.l1Reasons[id] = val;
+      persistState();
+    }
+    function setL1Question(val) {
+      appState.l1Question = val;
+      renderLab1();
+      persistState();
+    }
+
+    function submitLab1() {
+      const missingReason = L1_STAKEHOLDERS.some((sh) => !appState.l1Reasons[sh.id]);
+      const fb = document.getElementById(`l1-feedback`);
+      if (missingReason || !appState.l1Question) {
+        if (fb) {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>尚有欄位未完成</strong><span>請為 4 位利害關係人選擇判定理由，並勾選任務 B 的開放式提問。</span>`;
+        }
+        return;
+      }
+
+      let correctCount = 0;
+      L1_STAKEHOLDERS.forEach((sh) => {
+        if (appState.l1Include[sh.id] === sh.correctInclude && appState.l1Reasons[sh.id] === sh.correctReason) {
+          correctCount += 1;
+        }
+      });
+      const qOk = appState.l1Question === `q_open`;
+      const allOk = correctCount === 4 && qOk;
+      recordAttempt(`lab1`, allOk);
+
+      const score = Math.round(((correctCount + (qOk ? 1 : 0)) / 5) * 12);
+      appState.labScores[1] = score;
+      appState.labDone[1] = allOk;
+      appState.decisions.lab1 = `正確項目 ${correctCount}/4，提問：${qOk ? `開放式正確` : `需調整`}`;
+
+      if (fb) {
+        if (allOk) {
+          fb.className = `feedback-box visible pass`;
+          fb.innerHTML = `<strong>實驗室 1 通關！(+12 分)</strong><span>精準識別！《行動餐車》納入年長者與鄰居（因鄰居關心減少屬重大負面改變），而 NHS 因規模與資源限制記錄後排除；訪談以不誘導之「接下來發生了什麼事？」追問因果鏈。</span>`;
+        } else {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>部分決策可再校準（目前 ${score}/12 分）</strong><span>提示：受非預期負面影響的「鄰居」必須納入！英國保健署 NHS 雖受影響但因小型專案分析資源有限而排除；訪談應選開放追問法。目前答對 ${correctCount}/4 位對象。</span>`;
+        }
+      }
+      updateHUD();
+      persistState();
+    }
+
+    // ===========================================================
+    // Lab 2 Rendering & Evaluation
+    // ===========================================================
+    function renderLab2() {
+      const idx = appState.l2ActiveCase;
+      L2_WORKSHEET_CASES.forEach((c, i) => {
+        const tab = document.getElementById(`l2-tab-${i}`);
+        if (tab) tab.classList.toggle(`active`, i === idx);
+      });
+
+      const currentCase = L2_WORKSHEET_CASES[idx];
+      const savedAns = appState.l2CaseAnswers[idx] || { pattern: ``, final: `` };
+      const container = document.getElementById(`l2-stage-inputs`);
+      if (container && currentCase) {
+        const patOpts = currentCase.patternOptions.map((o) =>
+          `<option value="${o.val}" ${savedAns.pattern === o.val ? `selected` : ``}>${o.label}</option>`
+        ).join(``);
+        const finOpts = currentCase.finalOptions.map((o) =>
+          `<option value="${o.val}" ${savedAns.final === o.val ? `selected` : ``}>${o.label}</option>`
+        ).join(``);
+        container.innerHTML = `
+          <div>
+            <h4>${currentCase.title}</h4>
+            <p class="muted" style="font-size: var(--label-size);">${currentCase.context}</p>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="l2-case-pattern">事件鏈結構型態</label>
+            <select id="l2-case-pattern" class="select-pill" onchange="setL2CaseField('pattern', this.value)">
+              <option value="">請選擇事件鏈結構…</option>
+              ${patOpts}
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="l2-case-final">最終估值與避免重複計算策略</label>
+            <select id="l2-case-final" class="select-pill" onchange="setL2CaseField('final', this.value)">
+              <option value="">請選擇估值標的…</option>
+              ${finOpts}
+            </select>
+          </div>
+        `;
+      }
+      renderL2ChainSVG(currentCase);
+    }
+
+    function renderL2ChainSVG(c) {
+      const svg = document.getElementById(`l2-chain-canvas`);
+      if (!svg || !c) return;
+      if (c.id === 0) {
+        svg.innerHTML = `
+          <line x1="65" y1="105" x2="390" y2="105" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+          ${c.nodes.map((n, i) => `
+            <g transform="translate(${65 + i * 108}, 105)">
+              <rect x="-46" y="-28" width="92" height="56" rx="14" fill="var(--surface-container-low)" />
+              <text y="-6" text-anchor="middle" font-size="9" font-weight="700" fill="var(--secondary)">${n.tag} (${n.sign})</text>
+              <text y="12" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-surface)">${n.label}</text>
+            </g>
+          `).join(``)}
+        `;
+      } else if (c.id === 1) {
+        svg.innerHTML = `
+          <path d="M 80 105 L 220 55 L 365 55" fill="none" stroke="var(--positive)" stroke-width="4" />
+          <path d="M 80 105 L 220 155 L 365 155" fill="none" stroke="var(--error)" stroke-width="4" />
+          <rect x="24" y="77" width="110" height="56" rx="14" fill="var(--surface-container-low)" />
+          <text x="79" y="100" text-anchor="middle" font-size="9" font-weight="700" fill="var(--secondary)">活動/產出</text>
+          <text x="79" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-surface)">40位志工陪伴</text>
+          <rect x="210" y="27" width="190" height="52" rx="14" fill="var(--positive-bg)" />
+          <text x="305" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="var(--positive)">＋ 正面最終成果</text>
+          <text x="305" y="65" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-surface)">可轉移溝通能力 (30人)</text>
+          <rect x="210" y="127" width="190" height="52" rx="14" fill="var(--error-bg)" />
+          <text x="305" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="var(--error)">－ 負面最終成果</text>
+          <text x="305" y="165" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-surface)">排班疲勞與時間壓力 (12人)</text>
+        `;
+      } else if (c.id === 2) {
+        svg.innerHTML = `
+          <path d="M 80 105 L 230 55 L 360 55" fill="none" stroke="var(--tertiary)" stroke-width="4" />
+          <path d="M 80 105 L 230 155 L 360 155" fill="none" stroke="var(--primary)" stroke-width="4" />
+          <rect x="20" y="77" width="118" height="56" rx="14" fill="var(--surface-container-low)" />
+          <text x="79" y="100" text-anchor="middle" font-size="9" font-weight="700" fill="var(--secondary)">單一據點</text>
+          <text x="79" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-surface)">高齡者共學參與</text>
+          <rect x="215" y="27" width="185" height="52" rx="14" fill="var(--surface-container-low)" />
+          <text x="307" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="var(--secondary)">最終成果 A (＋)</text>
+          <text x="307" y="65" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-surface)">社會孤立降低 (35人)</text>
+          <rect x="215" y="127" width="185" height="52" rx="14" fill="var(--surface-container-low)" />
+          <text x="307" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="var(--primary)">最終成果 B (＋)</text>
+          <text x="307" y="165" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-surface)">心理福祉提升 (25人)</text>
+        `;
+      } else {
+        svg.innerHTML = `
+          <path d="M 110 42 L 295 105" fill="none" stroke="var(--secondary)" stroke-width="4" />
+          <path d="M 110 105 L 295 105" fill="none" stroke="var(--primary)" stroke-width="4" />
+          <path d="M 110 168 L 295 105" fill="none" stroke="var(--tertiary)" stroke-width="4" />
+          <rect x="20" y="22" width="145" height="38" rx="12" fill="var(--surface-container-low)" />
+          <text x="92" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">① 手機操作技能</text>
+          <rect x="20" y="86" width="145" height="38" rx="12" fill="var(--surface-container-low)" />
+          <text x="92" y="109" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">② 數位使用信心</text>
+          <rect x="20" y="150" width="145" height="38" rx="12" fill="var(--surface-container-low)" />
+          <text x="92" y="173" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">③ 資訊辨識能力</text>
+          <rect x="245" y="70" width="190" height="70" rx="16" fill="var(--primary-container)" />
+          <text x="340" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="var(--on-surface)">匯流單一最終成果 (＋)</text>
+          <text x="340" y="116" text-anchor="middle" font-size="11" font-weight="900" fill="var(--on-surface)">數位生活自主性提升</text>
+        `;
+      }
+    }
+
+    function switchL2Case(idx) {
+      appState.l2ActiveCase = idx;
+      renderLab2();
+      persistState();
+    }
+
+    function setL2CaseField(field, val) {
+      const idx = appState.l2ActiveCase;
+      appState.l2CaseAnswers[idx][field] = val;
+      persistState();
+    }
+
+    function submitLab2() {
+      const s1 = document.getElementById(`l2-w2m-s1`)?.value;
+      const s2 = document.getElementById(`l2-w2m-s2`)?.value;
+      const s3 = document.getElementById(`l2-w2m-s3`)?.value;
+      const dc = document.getElementById(`l2-doublecount-select`)?.value;
+      const fb = document.getElementById(`l2-feedback`);
+
+      let wsScore = 0;
+      let unfinishedWs = false;
+      L2_WORKSHEET_CASES.forEach((c, i) => {
+        const ans = appState.l2CaseAnswers[i];
+        if (!ans.pattern || !ans.final) unfinishedWs = true;
+        if (ans.pattern === c.correctPattern && ans.final === c.correctFinal) wsScore += 1;
+      });
+
+      if (!s1 || !s2 || !s3 || !dc || unfinishedWs) {
+        if (fb) {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>尚有事件鏈未完成</strong><span>請完成任務 A（行動餐車 3 步驟與重複計算題）及任務 B（上方四個頁籤全部 4 種學習單型態）。</span>`;
+        }
+        return;
+      }
+
+      const w2mOk = s1 === `health` && s2 === `falls` && s3 === `hospital` && dc === `final_only`;
+      const allOk = w2mOk && wsScore === 4;
+      recordAttempt(`lab2`, allOk);
+
+      const totalParts = (s1 === `health` ? 1 : 0) + (s2 === `falls` ? 1 : 0) + (s3 === `hospital` ? 1 : 0) + (dc === `final_only` ? 1 : 0) + wsScore * 2;
+      const score = Math.round((totalParts / 12) * 14);
+      appState.labScores[2] = score;
+      appState.labDone[2] = allOk;
+      appState.decisions.lab2 = `餐車鏈:${w2mOk ? `正確` : `需調整`}, 四型態:${wsScore}/4`;
+
+      if (fb) {
+        if (allOk) {
+          fb.className = `feedback-box visible pass`;
+          fb.innerHTML = `<strong>實驗室 2 全數通過！(+14 分)</strong><span>你已掌握行動餐車「更健康 → 跌倒減少 → 就醫減少」事件鏈，並能區分單一、正負並存、分岔與匯流四種結構，防止將中間成果重複定價。</span>`;
+        } else {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>事件鏈部分正確（目前 ${score}/14 分）</strong><span>目前四型態學習單答對 ${wsScore}/4。提示：行動餐車因果為「更健康 → 跌倒減少 → 就醫次數減少」；匯流路徑與單一路徑都只能對最終成果定價！</span>`;
+        }
+      }
+      updateHUD();
+      persistState();
+    }
+
+    // ===========================================================
+    // Lab 3 Rendering & Evaluation
+    // ===========================================================
+    function updateL3Scale() {
+      const d1 = document.getElementById(`l3-d1`)?.value;
+      const d2 = document.getElementById(`l3-d2`)?.value;
+      const d3 = document.getElementById(`l3-d3`)?.value;
+      const beam = document.getElementById(`l3-scale-beam`);
+      const cap = document.getElementById(`l3-scale-caption`);
+
+      let tilt = 0;
+      let msg = `請完成左側三項財務代理決策`;
+      if (d1 === `too_high` || d2 === `omit` || d3 === `double_add`) {
+        tilt = -12;
+        msg = `警戒：過度高估或忽略負面成果，天平失衡！`;
+      } else if (d1 === `cost_only` || d3 === `drop_all`) {
+        tilt = 12;
+        msg = `偏差：低估價值或過度刪除實質改變，天平失衡！`;
+      } else if (d1 === `proxy_valid` && d2 === `neg_value` && d3 === `check_overlap`) {
+        tilt = 0;
+        msg = `完美平衡：合理代理變數 ＋ 納入負面價值 ＋ 防重疊校準！`;
+      } else if (d1 || d2 || d3) {
+        tilt = -5;
+        msg = `繼續完成全部三個決策以達均衡狀態…`;
+      }
+
+      if (beam) beam.setAttribute(`transform`, `rotate(${tilt} 170 70)`);
+      if (cap) cap.textContent = msg;
+    }
+
+    function submitLab3() {
+      const d1 = document.getElementById(`l3-d1`)?.value;
+      const d2 = document.getElementById(`l3-d2`)?.value;
+      const d3 = document.getElementById(`l3-d3`)?.value;
+      const fb = document.getElementById(`l3-feedback`);
+
+      if (!d1 || !d2 || !d3) {
+        if (fb) {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>請完成所有定價決策</strong><span>請依序選擇決策 1、2、3 的處理方式。</span>`;
+        }
+        return;
+      }
+
+      const c1 = d1 === `proxy_valid`;
+      const c2 = d2 === `neg_value`;
+      const c3 = d3 === `check_overlap`;
+      const count = (c1 ? 1 : 0) + (c2 ? 1 : 0) + (c3 ? 1 : 0);
+      const allOk = count === 3;
+      recordAttempt(`lab3`, allOk);
+
+      const score = count * 4;
+      appState.labScores[3] = score;
+      appState.labDone[3] = allOk;
+      appState.decisions.lab3 = `代理決策正確 ${count}/3`;
+
+      if (fb) {
+        if (allOk) {
+          fb.className = `feedback-box visible pass`;
+          fb.innerHTML = `<strong>實驗室 3 完美過關！(+12 分)</strong><span>財務代理變數不是隨意喊價，也不是只算行政成本；必須以合理替代價格估算，對負面成果賦予負值，並嚴格檢查多項成果是否重疊。</span>`;
+        } else {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>部分定價策略需修正（目前 ${score}/12 分）</strong><span>提示：負面成果必須以負值計入；當 A 與 B 成果可能重疊時，須檢核構念與問卷指標獨立性，否則採保守估值。</span>`;
+        }
+      }
+      updateL3Scale();
+      updateHUD();
+      persistState();
+    }
+
+    // ===========================================================
+    // Lab 4 Rendering & Evaluation
+    // ===========================================================
+    function renderLab4() {
+      const grid = document.getElementById(`l4-cards-grid`);
+      if (!grid) return;
+      grid.innerHTML = L4_ITEMS.map((item) => {
+        const inc = appState.l4Include[item.id];
+        const r = appState.l4Reasons[item.id] || ``;
+        return `
+          <div class="well-high" style="display: grid; gap: var(--space-sm);">
+            <h3>${item.title}</h3>
+            <p class="muted" style="font-size: var(--label-size);">${item.desc}</p>
+            <div class="segmented">
+              <button type="button" class="seg-btn ${inc ? `selected` : ``}" onclick="setL4Include('${item.id}', true)">納入分析</button>
+              <button type="button" class="seg-btn ${!inc ? `selected-alt` : ``}" onclick="setL4Include('${item.id}', false)">排除</button>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="l4-reason-${item.id}">重大性判定依據</label>
+              <select id="l4-reason-${item.id}" class="select-pill" onchange="setL4Reason('${item.id}', this.value)">
+                <option value="">請選擇依據…</option>
+                <option value="both_rel_sig" ${r === `both_rel_sig` ? `selected` : ``}>具備相關性且符合重大性（深度、規模、影響價值高）</option>
+                <option value="neg_material" ${r === `neg_material` ? `selected` : ``}>非預期但具重大負面影響，不可遺漏</option>
+                <option value="not_significant" ${r === `not_significant` ? `selected` : ``}>規模與深度微弱、不影響決策（不具重要性）</option>
+                <option value="not_relevant" ${r === `not_relevant` ? `selected` : ``}>與利害關係人及社會價值目標無關（不具相關性）</option>
+              </select>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function setL4Include(id, val) {
+      appState.l4Include[id] = val;
+      renderLab4();
+      persistState();
+    }
+    function setL4Reason(id, val) {
+      appState.l4Reasons[id] = val;
+      persistState();
+    }
+
+    function submitLab4() {
+      const missing = L4_ITEMS.some((item) => !appState.l4Reasons[item.id]);
+      const fb = document.getElementById(`l4-feedback`);
+      if (missing) {
+        if (fb) {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>尚有重大性依據未選取</strong><span>請為四個候選項目皆選取判定依據。</span>`;
+        }
+        return;
+      }
+
+      let okCount = 0;
+      L4_ITEMS.forEach((item) => {
+        if (appState.l4Include[item.id] === item.correctInclude && appState.l4Reasons[item.id] === item.correctReason) {
+          okCount += 1;
+        }
+      });
+      const allOk = okCount === 4;
+      recordAttempt(`lab4`, allOk);
+
+      const score = okCount * 3;
+      appState.labScores[4] = score;
+      appState.labDone[4] = allOk;
+      appState.decisions.lab4 = `重大性篩選正確 ${okCount}/4`;
+
+      if (fb) {
+        if (allOk) {
+          fb.className = `feedback-box visible pass`;
+          fb.innerHTML = `<strong>實驗室 4 通關！(+12 分)</strong><span>重大性聚焦於「影響決策」的事項：同時避免遺漏重大成果（包含負面影響），也排除不相關或不具規模深度的雜訊。</span>`;
+        } else {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>目前答對 ${okCount}/4 項（${score}/12 分）</strong><span>提示：輕音樂屬不具重要性；便當紙顏色不具相關性；鄰居關心減少是重大負面改變，必須納入！</span>`;
+        }
+      }
+      updateHUD();
+      persistState();
+    }
+
+    // ===========================================================
+    // Lab 5 Rendering, Calculation, Waterfall & Sensitivity
+    // ===========================================================
+    function renderLab5() {
+      const idx = appState.l5ActiveCase;
+      L5_CASES.forEach((c, i) => {
+        const tab = document.getElementById(`l5-tab-${i}`);
+        if (tab) {
+          tab.classList.toggle(`active`, i === idx);
+          tab.classList.toggle(`done`, Boolean(appState.l5CaseSolved[i]));
+        }
+      });
+
+      const current = L5_CASES[idx];
+      const brief = document.getElementById(`l5-case-brief`);
+      if (brief && current) {
+        brief.innerHTML = `
+          <h3>${current.title}</h3>
+          <p class="muted" style="font-size: var(--label-size);">${current.desc}</p>
+        `;
+      }
+
+      const negBox = document.getElementById(`l5-case2-neg-box`);
+      if (negBox) negBox.style.display = current.hasNeg ? `block` : `none`;
+
+      const bBox = document.getElementById(`l5-case3-b-box`);
+      if (bBox) bBox.style.display = current.hasB ? `block` : `none`;
+
+      fillLab5Assumptions();
+      const savedL5 = appState.l5UserInputs && appState.l5UserInputs[idx];
+      const adjEl = document.getElementById(`l5-in-adj`);
+      const sroiEl = document.getElementById(`l5-in-sroi`);
+      if (adjEl) adjEl.value = savedL5 ? (savedL5.adj || ``) : ``;
+      if (sroiEl) sroiEl.value = savedL5 ? (savedL5.sroi || ``) : ``;
+      updateLab5StatusText();
+    }
+
+    function switchL5Case(idx) {
+      const prevIdx = appState.l5ActiveCase;
+      if (!appState.l5UserInputs) appState.l5UserInputs = {};
+      appState.l5UserInputs[prevIdx] = {
+        adj: document.getElementById(`l5-in-adj`)?.value || ``,
+        sroi: document.getElementById(`l5-in-sroi`)?.value || ``
+      };
+      appState.l5ActiveCase = idx;
+      renderLab5();
+      persistState();
+    }
+
+    function fillLab5Assumptions() {
+      const c = L5_CASES[appState.l5ActiveCase];
+      if (!c) return;
+      const setVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setVal(`l5-in-unadj`, c.defaults.unadj);
+      setVal(`l5-in-dw`, c.defaults.dw);
+      setVal(`l5-in-attr`, c.defaults.attr);
+      setVal(`l5-in-disp`, c.defaults.disp);
+      if (c.hasNeg) {
+        setVal(`l5-in-neg-unadj`, c.defaults.negUnadj);
+        setVal(`l5-in-neg-attr`, c.defaults.negAttr);
+      }
+      if (c.hasB) {
+        setVal(`l5-in-b-unadj`, c.defaults.bUnadj);
+        setVal(`l5-in-b-dw`, c.defaults.bDw);
+        setVal(`l5-in-b-attr`, c.defaults.bAttr);
+      }
+      refreshL5LiveChart();
+    }
+
+    function computeLiveL5Metrics(dwOffset) {
+      const c = L5_CASES[appState.l5ActiveCase];
+      const num = (id) => Number(document.getElementById(id)?.value || 0);
+      const clampPct = (p) => Math.max(0, Math.min(100, p));
+
+      const unadj = num(`l5-in-unadj`);
+      const dw = clampPct(num(`l5-in-dw`) + (dwOffset || 0));
+      const attr = clampPct(num(`l5-in-attr`));
+      const disp = clampPct(num(`l5-in-disp`));
+
+      const afterDw = unadj * (1 - dw / 100);
+      const afterAttr = afterDw * (1 - attr / 100);
+      const afterDispA = afterAttr * (1 - disp / 100);
+
+      let extra = 0;
+      let totalUnadj = unadj;
+      if (c.hasNeg) {
+        const nUnadj = num(`l5-in-neg-unadj`);
+        const nAttr = clampPct(num(`l5-in-neg-attr`));
+        extra = nUnadj * (1 - nAttr / 100);
+        totalUnadj += nUnadj;
+      } else if (c.hasB) {
+        const bUnadj = num(`l5-in-b-unadj`);
+        const bDw = clampPct(num(`l5-in-b-dw`) + (dwOffset || 0));
+        const bAttr = clampPct(num(`l5-in-b-attr`));
+        extra = bUnadj * (1 - bDw / 100) * (1 - bAttr / 100);
+        totalUnadj += bUnadj;
+      }
+
+      const netAdjusted = afterDispA + extra;
+      const sroi = c.inputTotal > 0 ? netAdjusted / c.inputTotal : 0;
+      return {
+        totalUnadj,
+        afterDw: afterDw + extra,
+        afterAttr: afterAttr + extra,
+        netAdjusted,
+        sroi,
+        inputTotal: c.inputTotal
+      };
+    }
+
+    function refreshL5LiveChart() {
+      const m = computeLiveL5Metrics(0);
+      const badge = document.getElementById(`l5-live-preview-badge`);
+      if (badge) badge.textContent = `試算參考：NT$${Math.round(m.netAdjusted).toLocaleString()} ｜ ${m.sroi.toFixed(2)} : 1`;
+
+      const svg = document.getElementById(`l5-waterfall-svg`);
+      if (svg) {
+        const maxVal = Math.max(Math.abs(m.totalUnadj), Math.abs(m.netAdjusted), m.inputTotal, 1);
+        const barH = (v) => Math.max(8, Math.round((Math.abs(v) / maxVal) * 125));
+        const items = [
+          { label: `未調整總值`, val: m.totalUnadj, color: `var(--data-context)` },
+          { label: `扣減後淨值`, val: m.netAdjusted, color: `var(--data-1)` },
+          { label: `總投入成本`, val: m.inputTotal, color: `var(--data-2)` }
+        ];
+        svg.innerHTML = `
+          <line x1="25" y1="165" x2="395" y2="165" stroke="var(--outline-variant)" stroke-width="2" />
+          ${items.map((it, i) => {
+            const h = barH(it.val);
+            const x = 60 + i * 120;
+            const y = 165 - h;
+            return `
+              <rect x="${x}" y="${y}" width="64" height="${h}" rx="12" fill="${it.color}" />
+              <text x="${x + 32}" y="${y - 8}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">$${Math.round(it.val).toLocaleString()}</text>
+              <text x="${x + 32}" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">${it.label}</text>
+            `;
+          }).join(``)}
+        `;
+      }
+      updateSensitivityReadout();
+    }
+
+    function syncSensFromSlider(val) {
+      const numEl = document.getElementById(`l5-sens-number`);
+      if (numEl) numEl.value = val;
+      updateSensitivityReadout();
+    }
+    function syncSensFromNumber(val) {
+      const clamped = Math.max(-20, Math.min(20, Number(val || 0)));
+      const sldEl = document.getElementById(`l5-sens-slider`);
+      if (sldEl) sldEl.value = clamped;
+      updateSensitivityReadout();
+    }
+
+    function updateSensitivityReadout() {
+      const delta = Number(document.getElementById(`l5-sens-slider`)?.value || 0);
+      const base = computeLiveL5Metrics(0);
+      const shifted = computeLiveL5Metrics(delta);
+      const low = Math.min(base.sroi, shifted.sroi).toFixed(2);
+      const high = Math.max(base.sroi, shifted.sroi).toFixed(2);
+      const el = document.getElementById(`l5-sens-readout`);
+      if (el) {
+        el.textContent = delta === 0
+          ? `基準 SROI = ${base.sroi.toFixed(2)} : 1（請拖曳滑桿觀察區間變動）`
+          : `無謂因子變動 ${delta > 0 ? `+` : ``}${delta}% → SROI 區間介於 ${low} : 1 至 ${high} : 1`;
+      }
+    }
+
+    function submitLab5Case() {
+      const idx = appState.l5ActiveCase;
+      const c = L5_CASES[idx];
+      const rawAdj = document.getElementById(`l5-in-adj`)?.value || ``;
+      const rawSroi = document.getElementById(`l5-in-sroi`)?.value || ``;
+      if (!appState.l5UserInputs) appState.l5UserInputs = {};
+      appState.l5UserInputs[idx] = { adj: rawAdj, sroi: rawSroi };
+      const userAdj = Number(rawAdj);
+      const userSroi = Number(rawSroi);
+      const fb = document.getElementById(`l5-feedback`);
+
+      if (!document.getElementById(`l5-in-adj`)?.value || !document.getElementById(`l5-in-sroi`)?.value) {
+        if (fb) {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>請輸入計算結果</strong><span>請依上方公式算出「調整後總成果現值」與「SROI 比率」後再點驗證。</span>`;
+        }
+        return;
+      }
+
+      const adjOk = Math.abs(userAdj - c.ansAdj) <= 50;
+      const sroiOk = Math.abs(userSroi - c.ansSroi) <= 0.02;
+      const passed = adjOk && sroiOk;
+      recordAttempt(`lab5_case_${idx}`, passed);
+
+      if (passed) {
+        appState.l5CaseSolved[idx] = true;
+        const solvedCount = Object.values(appState.l5CaseSolved).filter(Boolean).length;
+        appState.labScores[5] = solvedCount * 4;
+        appState.labDone[5] = solvedCount === 4;
+        appState.decisions.lab5 = `完成 ${solvedCount}/4 個算式案例`;
+        if (fb) {
+          fb.className = `feedback-box visible pass`;
+          fb.innerHTML = `<strong>${c.title} 計算完全正確！(+4 分)</strong><span>調整後淨現值 = NT$${c.ansAdj.toLocaleString()}，投入 = NT$${c.inputTotal.toLocaleString()}，SROI = ${c.ansSroi.toFixed(2)} : 1。請切換其他未完成案例繼續挑戰！</span>`;
+        }
+      } else {
+        if (fb) {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>算式數字尚有誤差，請再核對公式</strong><span>公式提示：單項調整後價值 ＝ 未調整值 × (1－無謂因子) × (1－歸因) × (1－替代)。${c.hasNeg ? `案例二請記得將負面成果調整值扣減！` : ``}${c.hasB ? `案例三請分別計算成果 A 與成果 B 再合計除以投入 NT$100,000。` : ``}</span>`;
+        }
+      }
+      renderLab5();
+      updateHUD();
+      persistState();
+    }
+
+    function updateLab5StatusText() {
+      const solvedCount = Object.values(appState.l5CaseSolved).filter(Boolean).length;
+      const el = document.getElementById(`l5-cases-status`);
+      if (el) el.textContent = `已完成案例：${solvedCount} / 4`;
+    }
+
+    // ===========================================================
+    // Lab 6 Evaluation
+    // ===========================================================
+    function submitLab6() {
+      const c1 = document.getElementById(`l6-cell-1`)?.value;
+      const c2 = document.getElementById(`l6-cell-2`)?.value;
+      const c3 = document.getElementById(`l6-cell-3`)?.value;
+      const c4 = document.getElementById(`l6-cell-4`)?.value;
+      const fb = document.getElementById(`l6-feedback`);
+
+      if (!c1 || !c2 || !c3 || !c4) {
+        if (fb) {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>影響力地圖尚有空白欄位</strong><span>請補齊地圖表格中的 4 個決策選單。</span>`;
+        }
+        return;
+      }
+
+      let chkCount = 0;
+      for (let i = 0; i < 6; i += 1) {
+        if (document.getElementById(`l6-chk-${i}`)?.checked) chkCount += 1;
+      }
+
+      const mapOk = c1 === `meals_7500` && c2 === `less_hospital` && c3 === `attr_35` && c4 === `neighbors`;
+      const allOk = mapOk && chkCount === 6;
+      recordAttempt(`lab6`, allOk);
+
+      const mapScore = (c1 === `meals_7500` ? 2 : 0) + (c2 === `less_hospital` ? 2 : 0) + (c3 === `attr_35` ? 2 : 0) + (c4 === `neighbors` ? 2 : 0);
+      const chkScore = chkCount === 6 ? 4 : Math.floor(chkCount / 2);
+      const score = mapScore + chkScore;
+
+      appState.labScores[6] = score;
+      appState.labDone[6] = allOk;
+      appState.decisions.lab6 = `影響力地圖:${mapScore}/8, 揭露檢核:${chkCount}/6`;
+
+      if (fb) {
+        if (allOk) {
+          fb.className = `feedback-box visible pass`;
+          fb.innerHTML = `<strong>行動餐車影響力地圖建置完成！(+12 分)</strong><span>你已完整還原 Wheels-to-Meals 影響力地圖，涵蓋 7,500 份熱食、就醫減少、35% 社交歸因、鄰居負面成果及 NHS 排除索引，符合透明公開原則！</span>`;
+        } else {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>部分欄位或揭露檢核未齊備（目前 ${score}/12 分）</strong><span>提示：社交活動經問卷估算有 35% 歸因於親友推薦；「參與者的鄰居」為必須新增之利害關係人；標準報告書 6 項揭露要素缺一不可。</span>`;
+        }
+      }
+      updateHUD();
+      persistState();
+    }
+
+    // ===========================================================
+    // Lab 7 Evaluation
+    // ===========================================================
+    function submitLab7() {
+      const l1 = document.getElementById(`l7-layer-1`)?.value;
+      const l2 = document.getElementById(`l7-layer-2`)?.value;
+      const s1 = document.getElementById(`l7-seq-1`)?.value;
+      const s2 = document.getElementById(`l7-seq-2`)?.value;
+      const s3 = document.getElementById(`l7-seq-3`)?.value;
+      const myth = document.getElementById(`l7-myth-select`)?.value;
+      const fb = document.getElementById(`l7-feedback`);
+
+      if (!l1 || !l2 || !s1 || !s2 || !s3 || !myth) {
+        if (fb) {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>尚有題項未作答</strong><span>請完成兩層審查、驗證三步驟與迷思判別題。</span>`;
+        }
+        return;
+      }
+
+      const layerOk = l1 === `principles` && l2 === `both`;
+      const seqOk = s1 === `stakeholder` && s2 === `improve` && s3 === `svi`;
+      const mythOk = myth === `no_compare`;
+      const allOk = layerOk && seqOk && mythOk;
+      recordAttempt(`lab7`, allOk);
+
+      const score = (l1 === `principles` ? 2 : 0) + (l2 === `both` ? 2 : 0) + (seqOk ? 3 : 0) + (mythOk ? 3 : 0);
+      appState.labScores[7] = score;
+      appState.labDone[7] = allOk;
+      appState.decisions.lab7 = `驗證:${layerOk ? `正確` : `需調整`}, 迷思破解:${mythOk ? `正確` : `誤判`}`;
+
+      if (fb) {
+        if (allOk) {
+          fb.className = `feedback-box visible pass`;
+          fb.innerHTML = `<strong>實驗室 7 通關！(+10 分)</strong><span>第一層審查原則、第二層審查原則＋檢驗資料；先由利害關係人確認因果並優化服務，再送 SVI 獨立保證。更重要的是：SROI 不是跨組織數字比賽！</span>`;
+        } else {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>部分驗證觀念需釐清（目前 ${score}/10 分）</strong><span>提示：先向利害關係人確認因果，產出優化建議後再送交 SVI 外部審查；不同組織利害關係人與假設不同，不可直接比較 SROI 比率高低。</span>`;
+        }
+      }
+      updateHUD();
+      persistState();
+    }
+
+    // ===========================================================
+    // Lab 8 Evaluation
+    // ===========================================================
+    function submitLab8() {
+      let accCount = 0;
+      for (let i = 0; i < 4; i += 1) {
+        if (document.getElementById(`l8-acc-${i}`)?.checked) accCount += 1;
+      }
+      let embedCount = 0;
+      for (let i = 0; i < 4; i += 1) {
+        if (document.getElementById(`l8-embed-${i}`)?.checked) embedCount += 1;
+      }
+      const dec = document.getElementById(`l8-decision-select`)?.value;
+      const fb = document.getElementById(`l8-feedback`);
+
+      if (!dec) {
+        if (fb) {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>請選擇管理決策方案</strong><span>請回答案例二 0.65:1 的積極回應決策。</span>`;
+        }
+        return;
+      }
+
+      const allOk = accCount === 4 && embedCount === 4 && dec === `redesign`;
+      recordAttempt(`lab8`, allOk);
+
+      const score = (accCount === 4 ? 4 : accCount) + (dec === `redesign` ? 4 : 0) + (embedCount === 4 ? 4 : embedCount);
+      appState.labScores[8] = score;
+      appState.labDone[8] = allOk;
+      appState.decisions.lab8 = `回應方案:${dec}`;
+
+      if (fb) {
+        if (allOk) {
+          fb.className = `feedback-box visible pass`;
+          fb.innerHTML = `<strong>實驗室 8 完美收官！(+12 分)</strong><span>恭喜掌握 SROI 核心精神——報告只是次要結果，透過實證洞察重新設計排班並建立常態化監測、培訓與隱私機制，才是真正的「積極回應」！</span>`;
+        } else {
+          fb.className = `feedback-box visible retry`;
+          fb.innerHTML = `<strong>目前得分 ${score}/12 分</strong><span>提示：嚴謹程度取決於對人的影響、成本、可逆性與錯誤後果四構面；組織常態化亦需同時具備定期收資、員工培訓、資源時間表與個資安全四條件！</span>`;
+        }
+      }
+      updateHUD();
+      persistState();
+    }
+
+    // ===========================================================
+    // Initialization & Render All
+    // ===========================================================
+    function renderAllDynamicSections() {
+      const nameInput = document.getElementById(`student-name-input`);
+      if (nameInput) nameInput.value = appState.studentName || ``;
+      syncTrackedFieldsFromState();
+      renderLab1();
+      renderLab2();
+      updateL3Scale();
+      renderLab4();
+      renderLab5();
+      updateHUD();
+    }
+
+    async function initApp() {
+      await loadSavedState();
+      bindTrackedFieldListeners();
+      renderAllDynamicSections();
+      selectLab(appState.activeLab || 1);
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const doneCount = Object.values(appState.labDone).filter(Boolean).length;
+        if (doneCount < 8) {
+          appState.elapsedSeconds += 1;
+          const timerEl = document.getElementById(`hud-timer`);
+          if (timerEl) timerEl.textContent = formatTime(appState.elapsedSeconds);
+        }
+      }, 1000);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
